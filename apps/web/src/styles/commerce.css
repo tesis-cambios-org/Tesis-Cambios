@@ -1,0 +1,144 @@
+.commerce-page {
+  max-width: 1280px;
+}
+.commerce-page .inventory-nav {
+  flex-wrap: wrap;
+}
+.commerce-page h2,
+.commerce-code,
+.commerce-page dd,
+.commerce-page p {
+  overflow-wrap: anywhere;
+}
+.commerce-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.commerce-totals dt {
+  color: var(--color-text-muted, #526576);
+}
+.commerce-totals dd {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+.commerce-table {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #dedbd5;
+  border-radius: 12px;
+  margin-block: 1rem;
+}
+.commerce-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 590px;
+}
+.commerce-table th,
+.commerce-table td {
+  text-align: left;
+  padding: 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid #dedbd5;
+}
+.commerce-table th {
+  background: #f0eeea;
+}
+.commerce-table th:not(:first-child),
+.commerce-table td:not(:first-child) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.commerce-table td:first-child {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+.commerce-cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.commerce-cart > *,
+.commerce-page .admin-card {
+  min-width: 0;
+}
+.commerce-page .admin-card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #dedbd5;
+  border-radius: 18px;
+  background: #fff;
+  margin-block: 1.25rem;
+}
+.commerce-page .admin-cards {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.commerce-page .admin-cards .admin-card,
+.commerce-cart > .admin-card {
+  margin-block: 0;
+}
+.commerce-page .commerce-tools {
+  margin-bottom: 1.25rem;
+}
+.commerce-lines {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.commerce-lines > li {
+  border: 1px solid #dedbd5;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.commerce-catalog {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.commerce-catalog li {
+  border-bottom: 1px solid #dedbd5;
+  padding-bottom: 0.75rem;
+}
+.commerce-page .admin-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .commerce-cart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.commerce-receipt) * {
+    visibility: hidden;
+  }
+  body:has(.commerce-receipt) .commerce-receipt,
+  body:has(.commerce-receipt) .commerce-receipt * {
+    visibility: visible;
+  }
+  .commerce-page .commerce-receipt {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border: 0;
+    background: white;
+    color: black;
+    padding: 1cm;
+    margin: 0;
+  }
+  .commerce-receipt .commerce-table {
+    overflow: visible;
+    border: 0;
+  }
+  .commerce-receipt table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .commerce-receipt .commerce-table td:first-child {
+    min-width: 0;
+  }
+}

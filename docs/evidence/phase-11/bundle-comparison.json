@@ -1,0 +1,15 @@
+{
+  "before": {
+    "file": "index-Ch9ydFme.js",
+    "bytes": 480577,
+    "gzipBytes": 145910
+  },
+  "after": {
+    "file": "index-Bu1qYD2L.js",
+    "bytes": 466164,
+    "gzipBytes": 142157
+  },
+  "savedBytes": 14413,
+  "savedGzipBytes": 3753,
+  "scope": "Entry JavaScript only; not all chunks or network transfer. Includes removing obsolete owner placeholder and contracts sideEffects=false."
+}

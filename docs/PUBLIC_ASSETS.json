@@ -1,0 +1,236 @@
+[
+  {
+    "name": "hero-dog",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2068061,
+      "sha256": "930c12b96b37c3cdd44e854f9318df930cee8cfa21d15d162ed64705096517f4"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/hero-dog-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 22984,
+        "sha256": "9bdfe04c492947a158be4f320d59c5553743302e403c8b0ec187f5cdfa5f6235"
+      },
+      {
+        "path": "/assets/images/hero-dog-1536.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 87412,
+        "sha256": "de2f998bd18b9b4610b96c603c42f42a9df7354ab9229e37b7821b30175b726d"
+      }
+    ]
+  },
+  {
+    "name": "hero-cat",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2015160,
+      "sha256": "86f0ce4aa0ef76f6ddd0c6234539c4f287f4d75b1e0e2c97c0ed280e723541ea"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/hero-cat-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 22286,
+        "sha256": "bc0b2c42ff5b2f333087a4c8e75a96ef4f52fa4913b56287fbb8c8615b82ad9b"
+      },
+      {
+        "path": "/assets/images/hero-cat-1536.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 88436,
+        "sha256": "4f917dfbdcdcd9e40fe7c52c0173b28cf6338f0c97fd3cab79961b8bb73334b6"
+      }
+    ]
+  },
+  {
+    "name": "hero-rabbit",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2042855,
+      "sha256": "edd55b8cdaa1f580f16777057f56ad546e2947acbd5e3b311df4a59c9cd2a8ca"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/hero-rabbit-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 20278,
+        "sha256": "cc4ac59fb2f66dff5e8a8ec90c093cd9db8f465bdf1fc6b4cc9430244bee6eab"
+      },
+      {
+        "path": "/assets/images/hero-rabbit-1536.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 75162,
+        "sha256": "223fa66892bf6e33ee99d906f040f844fbe8cdfe786577114468f0c77180964e"
+      }
+    ]
+  },
+  {
+    "name": "care-guinea-pig",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2424076,
+      "sha256": "7ef3f760901127a0572e530c29d5c9e62c2d5614bbab285ca103c10d876a3c6d"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/care-guinea-pig-640.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 53344,
+        "sha256": "a957b1b15584cf02ccced25911f8ba7f03e529b77b59bc583665a1522c6c4333"
+      },
+      {
+        "path": "/assets/images/care-guinea-pig-1280.webp",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 143398,
+        "sha256": "e1bd631826053944c8a56808759d23a082b53f698080517753e9913edd638650"
+      }
+    ]
+  },
+  {
+    "name": "vet-javier",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2189477,
+      "sha256": "d4611a7a02262a194eb31075197115311a290740845678cf36867e276aff22f1"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/vet-javier-640.webp",
+        "width": 640,
+        "height": 800,
+        "bytes": 39050,
+        "sha256": "b6cc62ff55361723de163c0d2cd6427196e091b2c7edf7612bdc0e93c0af80c2"
+      },
+      {
+        "path": "/assets/images/vet-javier-1024.webp",
+        "width": 1024,
+        "height": 1280,
+        "bytes": 81264,
+        "sha256": "91c64757c5fb4847f95a2a25965b48a9e87baa43c2d4f067625829d73a291eef"
+      }
+    ]
+  },
+  {
+    "name": "vet-sofia",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2257550,
+      "sha256": "00d884a70f02ca6344586b8a8e6b78cf8726c787ade53cea5f87630a645d7c70"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/vet-sofia-640.webp",
+        "width": 640,
+        "height": 800,
+        "bytes": 38908,
+        "sha256": "290550408b3ea9fe0de77b937ed1b63f3db8b7281a61aac0435772ed8fc5f464"
+      },
+      {
+        "path": "/assets/images/vet-sofia-1024.webp",
+        "width": 1024,
+        "height": 1280,
+        "bytes": 79274,
+        "sha256": "697004f6df48e97b2169ff4498a594c57c9393e69b2f09b18d6c80ad17ddc55d"
+      }
+    ]
+  },
+  {
+    "name": "vet-roberto",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2179240,
+      "sha256": "876cbd181f45bac7b401c7a27d240dd0d16cf2a9e3e7266921b76f446a341758"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/vet-roberto-640.webp",
+        "width": 640,
+        "height": 800,
+        "bytes": 40466,
+        "sha256": "c32d9ea5f86a4e922fc635e18233f961981ef4bf43dbee379bb19528bd27fa00"
+      },
+      {
+        "path": "/assets/images/vet-roberto-1024.webp",
+        "width": 1024,
+        "height": 1280,
+        "bytes": 81742,
+        "sha256": "6c01659a6039fe5e2c6d2b1cbd32bf101f66db045107d2ef6dd1736de0f221a2"
+      }
+    ]
+  },
+  {
+    "name": "vet-camila",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2379167,
+      "sha256": "289d8f6c263fac38f8accc2f3a0982e7bc9ff6a77216ff1a10989412c04e4f19"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/vet-camila-640.webp",
+        "width": 640,
+        "height": 800,
+        "bytes": 50100,
+        "sha256": "e7ad2c0d0b61676e18c77ee20980ba9dc6f52b9f80e5be7422ff8d14eafd9594"
+      },
+      {
+        "path": "/assets/images/vet-camila-1024.webp",
+        "width": 1024,
+        "height": 1280,
+        "bytes": 111106,
+        "sha256": "adec25804d76b8dcb2b064a60e1e35e493477d0219488d98d0d57933ec1beda3"
+      }
+    ]
+  },
+  {
+    "name": "clinic",
+    "provenance": "Generado con la herramienta integrada image_gen, 12/12/2026. Ilustración para prototipo; no representa personal, pacientes o instalaciones reales. Prompts: docs/PUBLIC_IMAGE_PROMPTS.md.",
+    "original": {
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2407856,
+      "sha256": "491590abfd47e174126b34365d5ad48696621e63967d16a587b67c8e56882079"
+    },
+    "variants": [
+      {
+        "path": "/assets/images/clinic-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 37992,
+        "sha256": "867ad75c34421b239c8c3263dbd74620647b098d512ca894688a058f9184b2e8"
+      },
+      {
+        "path": "/assets/images/clinic-1280.webp",
+        "width": 1280,
+        "height": 853,
+        "bytes": 116750,
+        "sha256": "95a725f5a6926704f23d803125d56fcc916072e77209427442ac56fbbbb17398"
+      }
+    ]
+  }
+]

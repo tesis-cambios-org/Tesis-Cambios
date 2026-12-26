@@ -1,0 +1,13 @@
+{
+  "completedAt": "2026-12-15T15:32:30.698Z",
+  "node": "v24.21.0",
+  "installation": "npm ci in isolated source copy; npm registry used after offline cache miss",
+  "packagesAdded": 310,
+  "audited": 314,
+  "knownVulnerabilitiesReported": 0,
+  "lockfileSha256": "ea54ea54e317e0dd7f6353976fb0f6a8b2975433fe9d52efea2fa23bb2eea177",
+  "lockfileUnchangedInCleanCopy": true,
+  "webFiles": 72,
+  "matchingWebBuild": true,
+  "realApiEnvironmentsCopied": false
+}

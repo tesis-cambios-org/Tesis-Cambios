@@ -1,0 +1,22 @@
+{
+  "completedAt": "2026-12-15T15:31:41.420Z",
+  "source": "local fictional test clone",
+  "tables": 52,
+  "rows": 2296,
+  "digest": "7f9ae511839d1970f81069a1478c72a317c7d23c96861f5893732cf498fddb55",
+  "migrations": 14,
+  "constraints": 599,
+  "matching": true,
+  "binaryJsonDecimal": true,
+  "compiledApiHealthAndUnauthorized": true,
+  "freshMigrationsAndRepeat": 14,
+  "freshAccounts": 0,
+  "rejected": [
+    "existing backup directory",
+    "existing database",
+    "protected database name",
+    "privileged owner before creation",
+    "corrupt archive before creation"
+  ],
+  "publicConnectRevoked": true
+}

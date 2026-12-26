@@ -1,0 +1,48 @@
+{
+  "name": "veterinaria-el-flaco",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "db:local": "node scripts/local-database.mjs",
+    "db:backup": "node scripts/database-backup.mjs backup",
+    "db:restore-new": "node scripts/database-backup.mjs restore-new",
+    "demo:prepare": "node scripts/prepare-demo.mjs",
+    "demo:start": "node scripts/start-demo.mjs",
+    "setup:local": "node scripts/local-database.mjs && npm run build -w @el-flaco/contracts && npm run db:migrate -w @el-flaco/api && npm run db:migrate -w @el-flaco/api -- --test",
+    "dev": "npm run build -w @el-flaco/contracts && concurrently -k -n WEB,API,CONTRACTS \"npm run dev -w @el-flaco/web\" \"npm run dev -w @el-flaco/api\" \"npm run dev -w @el-flaco/contracts\"",
+    "build": "npm run build -w @el-flaco/contracts && npm run build -w @el-flaco/api && npm run build -w @el-flaco/web",
+    "typecheck": "npm run build -w @el-flaco/contracts && npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json",
+    "lint": "eslint apps packages scripts tests deployment *.ts *.js",
+    "format": "prettier --write apps packages tests deployment scripts/*.mjs *.json *.js *.ts wrangler.prototype.jsonc .prettierrc.json",
+    "format:check": "prettier --check apps packages tests deployment scripts/*.mjs *.json *.js *.ts wrangler.prototype.jsonc .prettierrc.json",
+    "test": "npm run build -w @el-flaco/contracts && node --import tsx --test --test-concurrency=1 packages/contracts/tests/*.test.ts apps/api/tests/*.test.ts",
+    "test:e2e": "npm run build && playwright test",
+    "test:deployment": "node --test tests/deployment/*.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.0",
+    "sharp": "0.35.6",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}

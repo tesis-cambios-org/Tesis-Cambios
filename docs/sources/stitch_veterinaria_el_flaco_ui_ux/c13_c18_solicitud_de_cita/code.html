@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar cita — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .banner-scrim {
+      background: linear-gradient(90deg, rgba(37, 47, 54, 0.92) 0%, rgba(37, 47, 54, 0.74) 58%, rgba(37, 47, 54, 0.28) 100%);
+    }
+    @media (max-width: 767px) {
+      .banner-scrim {
+        background: linear-gradient(180deg, rgba(37, 47, 54, 0.80) 0%, rgba(37, 47, 54, 0.90) 65%, rgba(37, 47, 54, 0.95) 100%);
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ENCABEZADO DEL PORTAL DEL PROPIETARIO -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="#portal-publico" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <nav aria-label="Navegación del propietario" class="hidden xl:flex items-center gap-xl">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change inline-flex items-center gap-xs">
+            Notificaciones
+            <span class="inline-flex items-center justify-center px-xs py-0.5 text-micro font-micro bg-primary-soft text-on-primary-soft rounded-full tabular-nums">2</span>
+          </a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Perfil</a>
+        </nav>
+
+        <div class="hidden xl:flex items-center gap-md">
+          <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="button-label">Agendar cita</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú del propietario" class="xl:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="xl:hidden bg-surface border-t border-outline px-lg py-xl">
+        <nav aria-label="Navegación móvil del propietario" class="flex flex-col gap-md">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Notificaciones (2)</a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Perfil</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BANNER COMPACTO ESTABLE -->
+      <section aria-label="Encabezado de solicitud de cita" class="relative w-full h-[160px] bg-charcoal overflow-hidden rounded-none">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYYwczs9HQnSw6g-AxqB5S1y7HtQveG06TNUcZl2hPg8WvGhESH9r2BiLGypeLaXu7_5eopDhfZ67ZVgFh5Ni5PISF_jI3i1G7TddMm9d6VqyUaO781kRUQ5uDzcXTSavWpwcwAVgJPoBHYAKvkJCe72TXqychAVYcYYAXgBqUsnobH1689lBN0b5faK0p7dERQZblyvo2044dLcapve4ngOGURB7cIJD5R3QtroI7Xi96Ufiq3KYX0w" alt="Solicitud de cita en El Flaco" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="banner-scrim absolute inset-0" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-lg md:px-2xl h-full flex flex-col justify-center gap-xs">
+          <h1 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-charcoal">
+            Solicitar una cita
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal">
+            Atención en bloques de 1 hora entre las 8:00 a. m. y las 5:00 p. m.
+          </p>
+        </div>
+      </section>
+
+      <!-- PROCESO GUIADO DE 6 PASOS (C13–C18) -->
+      <section class="py-2xl md:py-3xl">
+        <div class="max-w-4xl mx-auto px-lg md:px-2xl flex flex-col gap-2xl">
+
+          <!-- Indicador de progreso discreto -->
+          <div class="bg-surface border border-outline rounded-md p-lg">
+            <div class="flex items-center justify-between gap-md mb-sm">
+              <span id="step-label" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Paso 1 de 6 · Mascota y servicio</span>
+              <span id="step-percent" data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">1 / 6</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-secondary rounded-full overflow-hidden mb-md">
+              <div id="step-bar" class="h-full bg-brand-orange transition-all duration-state-change" style="width: 16.6%;"></div>
+            </div>
+            <div class="flex flex-wrap gap-xs" role="tablist" aria-label="Pasos de solicitud de cita">
+              <button type="button" data-step-btn="1" class="px-sm py-xs rounded-sm font-caption text-caption bg-primary text-on-primary">1. Mascota</button>
+              <button type="button" data-step-btn="2" class="px-sm py-xs rounded-sm font-caption text-caption bg-surface-secondary text-on-surface">2. Motivo</button>
+              <button type="button" data-step-btn="3" class="px-sm py-xs rounded-sm font-caption text-caption bg-surface-secondary text-on-surface">3. Veterinario</button>
+              <button type="button" data-step-btn="4" class="px-sm py-xs rounded-sm font-caption text-caption bg-surface-secondary text-on-surface">4. Horario</button>
+              <button type="button" data-step-btn="5" class="px-sm py-xs rounded-sm font-caption text-caption bg-surface-secondary text-on-surface">5. Revisión</button>
+              <button type="button" data-step-btn="6" class="px-sm py-xs rounded-sm font-caption text-caption bg-surface-secondary text-on-surface">6. Confirmación</button>
+            </div>
+          </div>
+
+          <!-- Contenedor de pasos -->
+          <div class="bg-surface border border-outline rounded-md p-xl md:p-2xl">
+
+            <!-- C13: Paso 1 — Selección de mascota y servicio -->
+            <div data-step-panel="1" class="flex flex-col gap-xl">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Selecciona la mascota y el servicio</h2>
+
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Mascota *</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                  <label class="border-2 border-primary bg-primary-soft rounded p-md flex items-center gap-md cursor-pointer">
+                    <input type="radio" name="pet" value="Canela" checked class="text-primary focus:ring-primary">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB9uOXuv6TfueZbl5Z3dURiOzPxN8VuE0O9s8Xrm67RZf2H-mN_zOx-AUYY8CoC_cTZdGnG5zcTdGKLtedLT04Fg050vh5i11wxfBq2fGnIA2luhd9QSWdJMyP_RqXitjOqM8n151Aqvw7k_EltlxCD9f3xqZlrt7a_-dZ0Q2a04ovdvXFAOUK-DpHrpxCHMUwR5ta1FxkcCqUA0o17W0EagHeoP_xcGvfZ8nIxxwf_9qF" alt="Canela" class="w-10 h-10 rounded object-cover">
+                    <div>
+                      <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Canela</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Perro</p>
+                    </div>
+                  </label>
+                  <label class="border border-outline bg-surface rounded p-md flex items-center gap-md cursor-pointer hover:border-brand-orange">
+                    <input type="radio" name="pet" value="Michi" class="text-primary focus:ring-primary">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxKOKDS4b8EHih7ovX9Hn8iYR7RfFdR2MdMitTDQqbX3Rx9UsGbdocQ6riILJHStBuVARnkzSqMjMkdRZdZ8b7Z5R07H78xXAwAC8W42UwA-FNy-EYhebtCNjtSpvQWz2xMshZewDDout0p9sDeWhs0btQVxiNJPP1N2SdMrGs7FNn4xSm0iUBZUCpF7mUEYpRDMY5covaOVnj0dlhj5AAD5S1vIACzxnLeySuQ_sksco" alt="Michi" class="w-10 h-10 rounded object-cover">
+                    <div>
+                      <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Michi</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Gato</p>
+                    </div>
+                  </label>
+                  <label class="border border-outline bg-surface rounded p-md flex items-center gap-md cursor-pointer hover:border-brand-orange">
+                    <input type="radio" name="pet" value="Copo" class="text-primary focus:ring-primary">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh-fjut7kURfi-kMG_FbPmupJjRoNqw0l0o-i5Vurqbl8lDBMwH-1u4JnqlHo_qsOfpEu-zXko8WgTgujcgKwD0-Klnz0X1qPVzbhQN53QF1s9kZSHeljNyWvUTxd5sCLApCh98t1mW8vNU-ZaQ0hLEvH6CP46N-y0kdcPoiEjylQBbVWNg4JtIj7X4EEMu_kancnm7sDdZ6C7UzybeiPD_GaFd2fnp74OsIb9ZpdWdA" alt="Copo" class="w-10 h-10 rounded object-cover">
+                    <div>
+                      <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Copo</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Conejo</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Servicio solicitado *</span>
+                <select class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="consulta">Consulta general (Referencia: C$ 350)</option>
+                  <option value="vacunacion">Vacunación (Desde C$ 420)</option>
+                  <option value="desparasitacion">Desparasitación (Desde C$ 250)</option>
+                  <option value="diagnostico">Diagnóstico y exámenes</option>
+                  <option value="preventiva">Atención preventiva (C$ 320)</option>
+                  <option value="dermatologia">Cuidado dermatológico (C$ 380)</option>
+                </select>
+              </label>
+
+              <div class="flex justify-end pt-md border-t border-outline">
+                <button type="button" data-next-step="2" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">
+                  Continuar a motivo
+                </button>
+              </div>
+            </div>
+
+            <!-- C14: Paso 2 — Motivo y urgencia percibida -->
+            <div data-step-panel="2" hidden class="flex flex-col gap-xl">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Motivo de la consulta y prioridad percibida</h2>
+
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Describe brevemente el motivo *</span>
+                <textarea rows="3" placeholder="Ej. Control general anual o revisión por pérdida de apetito desde ayer." class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Urgencia percibida *</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <label class="border-2 border-primary bg-primary-soft rounded p-md flex items-start gap-sm cursor-pointer">
+                    <input type="radio" name="urgency" value="normal" checked class="mt-xs text-primary focus:ring-primary">
+                    <div>
+                      <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Atención ordinaria</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Control, vacuna o revisión programada.</p>
+                    </div>
+                  </label>
+                  <label class="border border-outline bg-surface rounded p-md flex items-start gap-sm cursor-pointer hover:border-brand-orange">
+                    <input type="radio" name="urgency" value="prioritaria" class="mt-xs text-primary focus:ring-primary">
+                    <div>
+                      <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Atención prioritaria</p>
+                      <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Presenta malestar visible; el médico validará la prioridad.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex justify-between pt-md border-t border-outline">
+                <button type="button" data-prev-step="1" class="bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary">Anterior</button>
+                <button type="button" data-next-step="3" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">Continuar a veterinario</button>
+              </div>
+            </div>
+
+            <!-- C15: Paso 3 — Selección de veterinario -->
+            <div data-step-panel="3" hidden class="flex flex-col gap-xl">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Selecciona el médico veterinario</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="border-2 border-primary bg-primary-soft rounded p-md flex items-center gap-md cursor-pointer">
+                  <input type="radio" name="vet" value="Dr. Javier Estrada" checked class="text-primary focus:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5EMUZsNeE6h8H-XO5-41JglGfDv2kqA2GOg14dM6m_C9Rmc-4EfQ_FpV0ZH5uYDKdD1vNhvSXl4cKW8tMWp8YQeJqEUctWhrJXhvAl7-hdfhBFAqWkBfwtn3OE1fKkm5pcYdvVOyZXHR6DrclXq9OY2uIm6vYb7APbT4QWWfnkoP5Y4DmIW3GsMewVqz88ggypE73W-Siidip73f3D3c0BvtYPtWJ9nU-xcrysQ" alt="Dr. Javier Estrada" class="w-12 h-12 rounded-full object-cover object-top">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Dr. Javier Estrada</p>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Medicina General y Preventiva</p>
+                  </div>
+                </label>
+                <label class="border border-outline bg-surface rounded p-md flex items-center gap-md cursor-pointer hover:border-brand-orange">
+                  <input type="radio" name="vet" value="Dra. Sofía Morales" class="text-primary focus:ring-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBup29rhe6dPE9ei3w6XSEEC9_nvGRGhSpvhKjljZc0TrPvlc1lZSRclDs4o2rmFHgVv4BTm_RE8QJWMn7ahQlvKEMfWEDkQG7-Hw6ydCpCJMpGAjrrOihN3G6qtbWGIZNyrcbEsQNKQYclnvKtYjIG13K6BVXVN5eM3sdCyk22qf2h24mCzMAwwtTJ9V3aXfTBwMUAgl1d5pAZw7RR0HIeOfC1haOVLsqIJJB5g-8" alt="Dra. Sofía Morales" class="w-12 h-12 rounded-full object-cover object-top">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Dra. Sofía Morales</p>
+                    <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Diagnóstico Clínico</p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex justify-between pt-md border-t border-outline">
+                <button type="button" data-prev-step="2" class="bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary">Anterior</button>
+                <button type="button" data-next-step="4" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">Continuar a horario</button>
+              </div>
+            </div>
+
+            <!-- C16: Paso 4 — Fecha y horario (intervalos de 1 hora entre 8:00 a. m. y 5:00 p. m.) -->
+            <div data-step-panel="4" hidden class="flex flex-col gap-xl">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Elige fecha y bloque horario</h2>
+
+              <label class="flex flex-col gap-xs max-w-xs">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Fecha deseada *</span>
+                <input type="date" value="2026-12-18" class="bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Horarios disponibles (bloques de 1 hora)</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+                  <button type="button" class="border border-outline bg-surface text-on-surface font-label text-button-label py-sm px-md rounded-sm hover:border-brand-orange tabular-nums">8:00 a. m.</button>
+                  <button type="button" disabled class="border border-outline bg-surface-secondary text-inactive font-label text-button-label py-sm px-md rounded-sm cursor-not-allowed tabular-nums">9:00 a. m. (Ocupado)</button>
+                  <button type="button" class="border-2 border-primary bg-primary-soft text-on-primary-soft font-label text-button-label py-sm px-md rounded-sm tabular-nums">10:00 a. m.</button>
+                  <button type="button" class="border border-outline bg-surface text-on-surface font-label text-button-label py-sm px-md rounded-sm hover:border-brand-orange tabular-nums">11:00 a. m.</button>
+                  <button type="button" class="border border-outline bg-surface text-on-surface font-label text-button-label py-sm px-md rounded-sm hover:border-brand-orange tabular-nums">1:00 p. m.</button>
+                  <button type="button" class="border border-outline bg-surface text-on-surface font-label text-button-label py-sm px-md rounded-sm hover:border-brand-orange tabular-nums">2:00 p. m.</button>
+                  <button type="button" disabled class="border border-outline bg-surface-secondary text-inactive font-label text-button-label py-sm px-md rounded-sm cursor-not-allowed tabular-nums">3:00 p. m. (Ocupado)</button>
+                  <button type="button" class="border border-outline bg-surface text-on-surface font-label text-button-label py-sm px-md rounded-sm hover:border-brand-orange tabular-nums">4:00 p. m.</button>
+                </div>
+              </div>
+
+              <div class="flex justify-between pt-md border-t border-outline">
+                <button type="button" data-prev-step="3" class="bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary">Anterior</button>
+                <button type="button" data-next-step="5" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">Revisar solicitud</button>
+              </div>
+            </div>
+
+            <!-- C17: Paso 5 — Revisión -->
+            <div data-step-panel="5" hidden class="flex flex-col gap-xl">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Revisa los datos de tu cita</h2>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-lg border border-outline rounded p-lg bg-surface-base">
+                <div>
+                  <dt data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Mascota</dt>
+                  <dd data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Canela (Perro)</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Servicio</dt>
+                  <dd data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Consulta general</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Médico veterinario</dt>
+                  <dd data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Dr. Javier Estrada</dd>
+                </div>
+                <div>
+                  <dt data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Fecha y hora</dt>
+                  <dd data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface tabular-nums">18/12/2026 · 10:00 a. m.</dd>
+                </div>
+              </dl>
+
+              <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">
+                Las citas pueden modificarse o cancelarse hasta 24 horas antes de la hora programada.
+              </p>
+
+              <div class="flex justify-between pt-md border-t border-outline">
+                <button type="button" data-prev-step="4" class="bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary">Anterior</button>
+                <button type="button" data-next-step="6" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">Confirmar cita</button>
+              </div>
+            </div>
+
+            <!-- C18: Paso 6 — Confirmación e identificador único -->
+            <div data-step-panel="6" hidden class="flex flex-col gap-xl">
+              <div class="flex items-start gap-md bg-success-bg border border-outline rounded p-lg">
+                <i data-lucide="check-circle-2" class="w-6 h-6 text-success shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Cita registrada</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                    Tu solicitud fue registrada con el identificador único <strong class="font-label text-on-surface tabular-nums">EF-2026-018</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-md">
+                <a href="#mis-citas" class="bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal">Ver mis citas</a>
+                <a href="#inicio-propietario" class="bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary">Ir al inicio</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER COMPARTIDO -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-3xl grid grid-cols-1 md:grid-cols-12 gap-2xl border-b border-on-charcoal/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Clínica y Farmacia Veterinaria
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal/80 max-w-sm">
+            Atención veterinaria y farmacia clínica en Chinandega, Nicaragua.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Portal y clínica</h3>
+          <div class="grid grid-cols-2 gap-sm">
+            <a href="#mis-mascotas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis mascotas</a>
+            <a href="#mis-citas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis citas</a>
+            <a href="#servicios" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Servicios</a>
+            <a href="#equipo" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nuestro equipo</a>
+            <a href="#nosotros" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nosotros</a>
+            <a href="#contacto" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Contacto</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Contacto</h3>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">Chinandega, Nicaragua</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 tabular-nums">+505 2341-0000</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">info@elflaco.demo.ni</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75">
+          © 2026 Clínica y Farmacia Veterinaria El Flaco. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-xl">
+          <a href="#privacidad" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Política de privacidad</a>
+          <a href="#terminos" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const stepTitles = {
+        1: 'Paso 1 de 6 · Mascota y servicio',
+        2: 'Paso 2 de 6 · Motivo y urgencia',
+        3: 'Paso 3 de 6 · Veterinario',
+        4: 'Paso 4 de 6 · Fecha y horario',
+        5: 'Paso 5 de 6 · Revisión',
+        6: 'Paso 6 de 6 · Confirmación'
+      };
+      const stepBtns = document.querySelectorAll('[data-step-btn]');
+      const stepPanels = document.querySelectorAll('[data-step-panel]');
+      const stepLabel = document.getElementById('step-label');
+      const stepPercent = document.getElementById('step-percent');
+      const stepBar = document.getElementById('step-bar');
+
+      function goToStep(n) {
+        stepPanels.forEach((p) => { p.hidden = Number(p.dataset.stepPanel) !== n; });
+        stepBtns.forEach((b) => {
+          const active = Number(b.dataset.stepBtn) === n;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('bg-surface-secondary', !active);
+          b.classList.toggle('text-on-surface', !active);
+        });
+        if (stepLabel) stepLabel.textContent = stepTitles[n];
+        if (stepPercent) stepPercent.textContent = `${n} / 6`;
+        if (stepBar) stepBar.style.width = `${(n / 6) * 100}%`;
+      }
+
+      stepBtns.forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.stepBtn))));
+      document.querySelectorAll('[data-next-step]').forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.nextStep))));
+      document.querySelectorAll('[data-prev-step]').forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.prevStep))));
+    });
+  </script>
+
+
+</body></html>

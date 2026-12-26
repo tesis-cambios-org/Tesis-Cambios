@@ -1,0 +1,220 @@
+ANTEPROYECTO  /  VERSIÓN PARA VALIDACIÓN
+Sistema integral de gestión veterinaria
+Desarrollo de un prototipo web para la gestión de citas, expedientes clínicos, farmacia, inventario y caja de una clínica veterinaria.
+Propuesta académica y especificación funcional preliminar
+Institución: ______________________________Integrantes: ______________________________Tutor: ___________________________________Clínica objeto de estudio: ___________________
+Resumen ejecutivo
+Se propone una plataforma web que centralice la relación entre propietarios, médicos veterinarios, cajeros y administradores. El sistema integrará la atención clínica con el control de existencias y el cobro de servicios y productos, mediante registros trazables y permisos diferenciados. El resultado esperado es un prototipo funcional demostrable, no un sistema fiscal o contable de producción.
+Contenido
+1. Fundamentación y objetivos
+2. Alcance, actores y portal público
+3. Módulo del propietario
+4. Agenda y ciclo de citas
+5. Módulo clínico veterinario
+6. Farmacia e inventario
+7. Caja, ventas y comprobantes
+8. Administración y reportes
+9. Reglas de negocio e integración
+10. Calidad, desarrollo y validación
+
+1. Fundamentación y objetivos
+Planteamiento del problema
+La atención veterinaria requiere coordinar citas, antecedentes clínicos, vacunas, tratamientos, existencias y cobros. Cuando estos procesos se gestionan manualmente o mediante herramientas aisladas, pueden surgir conflictos de horarios, duplicidad de registros, pérdida de información y dificultades para controlar medicamentos, vencimientos e ingresos. Estas situaciones constituyen hipótesis que deberán comprobarse mediante entrevistas y observación en la clínica seleccionada.
+Justificación
+La centralización de los procesos permitiría mejorar la continuidad de la atención, facilitar el acceso del propietario a la información de sus mascotas y proporcionar datos oportunos para la administración. La vinculación entre consulta, receta, inventario y venta constituye el principal aporte funcional del proyecto.
+Objetivo general
+Desarrollar un prototipo de sistema web integral para gestionar propietarios, mascotas, citas, expedientes clínicos, farmacia, inventario, ventas y cobros, con el propósito de facilitar la organización y el seguimiento de las operaciones de una clínica veterinaria.
+Objetivos específicos
+Analizar los procesos y necesidades de la clínica para identificar los requerimientos del sistema.
+Diseñar la arquitectura, el modelo de datos y las interfaces según los roles definidos.
+Implementar el registro de propietarios y mascotas, la agenda y el expediente clínico digital.
+Integrar las recetas, la vacunación, el inventario y el proceso de cobro mediante el identificador de cita.
+Desarrollar herramientas administrativas de supervisión y reportes.
+Evaluar el prototipo mediante pruebas funcionales, de seguridad y usabilidad.
+
+2. Alcance, actores y portal público
+El alcance inicial contempla una clínica con una sola sucursal y seis módulos funcionales: portal público, propietarios, gestión veterinaria, farmacia e inventario, caja y ventas, y administración. La autenticación y las notificaciones serán servicios transversales.
+Rol
+Responsabilidad
+Propietario
+Gestionar sus mascotas, citas, historial y valoraciones.
+Veterinario
+Gestionar agenda, consultas, diagnósticos, vacunas y recetas.
+Cajero
+Cobrar servicios, despachar productos y registrar ventas y caja.
+Administrador
+Gestionar personal, catálogos, inventario, precios y reportes.
+Portal público
+La página principal presentará un banner relacionado con mascotas y accesos a la solicitud de citas; los servicios previamente delimitados; el equipo veterinario con nombre, fotografía, especialidad y breve perfil; opiniones moderadas; información institucional, misión y visión. La navegación incluirá inicio de sesión y registro. El pie de página mostrará dirección, horarios, contactos, redes sociales y políticas de privacidad.
+Autenticación y cuentas
+El registro público solicitará nombres, apellidos, correo único, teléfono, fecha de nacimiento (en lugar de edad fija), contraseña y aceptación de términos. La cuenta deberá verificarse por correo antes de acceder a las funciones privadas. Se incluirán recuperación de contraseña, actualización de perfil y cierre de sesión. Las cuentas de personal serán creadas por administración, con activación y verificación de correo.
+Límites del prototipo
+No se incluyen pagos en línea, facturación fiscal electrónica, contabilidad completa, hospitalización, múltiples sucursales, tienda virtual, teleconsultas ni diagnósticos automáticos. El despacho de farmacia será responsabilidad del cajero autorizado; no se requiere un quinto rol independiente.
+
+3. Módulo del propietario
+Panel personal y mascotas
+El propietario visualizará sus mascotas, citas próximas, solicitudes pendientes, vacunas por aplicar, consultas recientes y notificaciones. Podrá registrar múltiples animales, consultar y actualizar sus datos de identificación y desactivar perfiles sin eliminar el historial clínico.
+Datos de mascota
+Contenido
+Identificación
+Nombre, fotografía, especie, raza y sexo.
+Edad
+Fecha de nacimiento o edad aproximada.
+Características
+Color, manchas, marcas y rasgos particulares.
+Antecedentes
+Alergias conocidas, esterilización y observaciones.
+Datos clínicos
+Peso y demás mediciones registradas por el veterinario.
+Los campos definitivos se ajustarán al catálogo de datos previamente establecido por el equipo del proyecto.
+Expediente y tarjeta de vacunación
+Cada mascota tendrá un expediente independiente con consultas, diagnósticos, tratamientos, recetas, exámenes, vacunas, desparasitación, evolución de peso y documentos autorizados. El propietario podrá consultar los registros publicados, pero no alterar información clínica. La tarjeta virtual mostrará vacuna, fecha de aplicación, próxima dosis, profesional responsable, lote cuando corresponda y observaciones. Se podrán emitir recordatorios según las indicaciones del veterinario.
+Citas, pagos y opiniones
+El propietario podrá solicitar citas, consultar su estado, responder propuestas de reprogramación y modificar o cancelar dentro del plazo establecido. También podrá consultar comprobantes asociados a sus atenciones. Tras una consulta completada, podrá emitir una valoración de una a cinco estrellas y un comentario, una sola vez por consulta. Las quejas se gestionarán por separado y las opiniones públicas requerirán moderación.
+
+4. Agenda y ciclo de citas
+La solicitud incluirá mascota, servicio, motivo, síntomas u observaciones, urgencia percibida, veterinario, fecha y horario. El sistema generará un código único de cita, por ejemplo CIT-2026-0045, que se conservará durante todo el proceso.
+Disponibilidad y reserva
+La jornada general será de 8:00 a. m. a 5:00 p. m., en bloques de una hora; el último bloque comienza a las 4:00 p. m. Se excluirán descansos, ausencias y horarios ocupados de cada médico. Las solicitudes pendientes reservarán temporalmente el bloque hasta su resolución; el plazo de expiración deberá configurarse. El sistema impedirá reservas simultáneas para el mismo médico o mascota.
+El propietario podrá modificar o cancelar hasta 24 horas antes del inicio. Fuera de ese plazo deberá contactar a la clínica. Una modificación de horario estará sujeta a disponibilidad y nueva confirmación.
+Estado
+Descripción
+Pendiente
+Solicitud recibida, aún sin aceptación.
+Confirmada
+Aceptada por el veterinario.
+Rechazada
+Solicitud denegada con motivo.
+Reprogramación pendiente
+Nuevo horario propuesto, sujeto a aceptación.
+En consulta
+Atención iniciada.
+Completada
+Atención finalizada.
+Cancelada / No asistió
+Cita anulada o ausencia registrada.
+Prioridad y notificaciones
+El propietario indicará urgencia baja, normal, alta o emergencia. El veterinario validará la prioridad clínica; el sistema no diagnosticará ni garantizará atención inmediata. Ante emergencias se mostrará el contacto directo de la clínica. Las confirmaciones, rechazos, reprogramaciones, cancelaciones y recordatorios se notificarán por correo y dentro de la plataforma.
+
+5. Módulo clínico veterinario
+Panel y agenda profesional
+El médico visualizará calendario diario, semanal y mensual, citas próximas, solicitudes pendientes, consultas realizadas, mascotas únicas atendidas y valoración promedio. Podrá aceptar, rechazar o proponer otro horario, justificando los cambios cuando corresponda.
+Atención y expediente clínico
+Durante la consulta tendrá acceso al historial de la mascota asignada, antecedentes, vacunas, recetas y exámenes. Registrará motivo, síntomas, peso, temperatura, observaciones, diagnóstico preliminar o definitivo, procedimientos, tratamiento, recomendaciones y seguimiento. Los procedimientos cobrables se seleccionarán del catálogo de servicios y quedarán vinculados a la cita.
+Al finalizar, el registro quedará identificado por fecha y médico responsable. Las correcciones posteriores deberán conservar el historial de cambios. Los diagnósticos utilizarán un catálogo normalizado, complementado con texto libre, para facilitar reportes consistentes.
+Exámenes y resultados
+Se podrán solicitar exámenes y adjuntar resultados en PDF o imágenes, indicando tipo, fecha, observaciones y responsable, incluso después de finalizar la consulta. El propietario recibirá una notificación cuando el resultado autorizado esté disponible. No se requiere un módulo completo de laboratorio.
+Recetas y vacunación
+Cada receta estará vinculada a la mascota y consulta. Incluirá medicamento, dosis, vía, frecuencia, duración, cantidad e indicaciones. El médico podrá generar una solicitud de despacho a farmacia, sin que esto implique venta ni descuento de existencias. También registrará vacunas aplicadas, lote, próxima dosis y desparasitación. Los insumos realmente utilizados se descontarán del inventario una sola vez al confirmar su consumo.
+
+6. Farmacia e inventario
+Catálogo y existencias
+Se administrarán medicamentos, vacunas, alimentos, higiene, accesorios, juguetes, ropa e insumos clínicos. Cada producto tendrá código, nombre, categoría, descripción, fotografía opcional, proveedor, unidad de medida, precio de compra y venta, existencia mínima y estado. Los productos perecederos tendrán lotes con cantidad y fecha de vencimiento.
+El administrador podrá crear productos o reponer existencias de productos existentes, registrando un lote nuevo cuando corresponda. Las entradas, salidas por venta, consumo clínico, pérdidas, daños, vencimientos y ajustes deberán quedar identificados por fecha, cantidad, motivo y responsable.
+Alertas y despacho
+Alertar por existencias bajas, agotamiento y lotes próximos a vencer; el umbral de días será configurable.
+Impedir el despacho de productos vencidos o cantidades superiores a las disponibles.
+Priorizar lotes aptos con vencimiento más próximo cuando corresponda.
+Permitir despacho total, parcial o no realizado de medicamentos recetados, conservando la receta original.
+Actualizar existencias únicamente al confirmar una venta, despacho o consumo efectivo; evitar descuentos duplicados.
+Separación de responsabilidades
+El veterinario consulta disponibilidad y prescribe. El cajero verifica existencias y confirma los productos realmente entregados. El administrador gestiona precios, reposiciones, lotes y ajustes. La receta clínica y la transacción comercial son registros independientes y relacionados.
+
+7. Caja, ventas y comprobantes
+Cobro mediante identificador de cita
+El cajero recuperará la atención mediante el código único generado al solicitar la cita. El sistema mostrará propietario, mascota, médico, servicio, procedimientos realizados, precios aplicables, medicamentos recetados y estado del pago. No mostrará el expediente clínico completo.
+El precio de la consulta y procedimientos se obtendrá del catálogo autorizado y se conservará como importe histórico de la operación. El cajero podrá agregar los medicamentos que el cliente decida adquirir, así como productos adicionales. El sistema calculará el total y validará disponibilidad antes de confirmar el pago.
+Ejemplo de cobro (CIT-2026-0045)
+Importe
+Consulta general
+C$ 350.00
+Medicamento recetado adquirido
+C$ 180.00
+Producto adicional
+C$ 150.00
+Total
+C$ 680.00
+Efectivo recibido / cambio
+C$ 1,000.00 / C$ 320.00
+Ejemplo ilustrativo; los precios no representan tarifas reales.
+Modalidades y comprobantes
+Se admitirán ventas de servicios, productos independientes de una cita y ventas mixtas. Se registrará efectivo, tarjeta o transferencia como método de pago, sin integración bancaria. Cada venta tendrá código propio, fecha, cajero, detalle, cantidades, precios, total y referencia a la cita cuando corresponda. Se emitirá un comprobante interno imprimible o descargable, sin validez fiscal.
+Control de caja
+El cajero abrirá caja con un saldo inicial y registrará las operaciones de su jornada. Al cierre, el sistema comparará el efectivo esperado con el contado, separando tarjeta y transferencia. Las anulaciones requerirán autorización administrativa, motivo y registro de reversión. Se conservará el historial de ventas y cierres.
+
+8. Administración y reportes
+Supervisión general
+El administrador dispondrá de un panel con propietarios, mascotas, citas, consultas, médicos activos, ventas, ingresos, alertas de inventario y satisfacción. Podrá gestionar personal, horarios, especialidades, servicios, precios, productos, proveedores, cuentas y quejas. No podrá modificar diagnósticos o recetas; el acceso clínico estará limitado a lo necesario y autorizado.
+Área
+Indicadores y reportes
+Clínica
+Diagnósticos por especie, enfermedades frecuentes, vacunas aplicadas, medicamentos recetados, exámenes y mascotas atendidas.
+Agenda
+Citas solicitadas, completadas, canceladas, ausencias y servicios más solicitados.
+Personal
+Consultas y mascotas únicas atendidas por médico, valoraciones y quejas.
+Inventario
+Existencias, movimientos, agotados, vencimientos y consumo clínico.
+Ventas y caja
+Ingresos por servicios y productos, ventas por cajero, métodos de pago, anulaciones, diferencias de caja y consultas sin cobrar.
+Los reportes tendrán filtros por fechas y, según corresponda, médico, especie, servicio o categoría. Se visualizarán en tablas y gráficos y se podrán exportar a PDF o Excel. Se distinguirán medicamentos recetados de medicamentos vendidos, así como ingresos cobrados de importes pendientes. Los indicadores profesionales no equivaldrán a una evaluación automática de calidad médica.
+Gestión de opiniones y quejas
+Las valoraciones estarán vinculadas a consultas completadas. La administración podrá moderar su publicación y atender quejas mediante estados pendiente, en revisión y resuelta, conservando las respuestas y el historial.
+
+9. Reglas de negocio e integración
+Flujo principal
+Registro y verificación → mascota → solicitud de cita → confirmación → consulta → expediente, receta y procedimientos → recuperación por código en caja → cobro y despacho → comprobante → inventario y reportes.
+Código
+Regla
+RN-01
+Solo cuentas verificadas podrán acceder a funciones privadas; cada rol tendrá permisos propios.
+RN-02
+Cada mascota tendrá un expediente independiente; no se eliminará su historial por desactivación.
+RN-03
+No se permitirán citas superpuestas; cambios del propietario hasta 24 horas antes.
+RN-04
+La reprogramación médica requiere aceptación del propietario; se registrarán cambios de estado.
+RN-05
+Solo veterinarios autorizados registrarán información clínica; correcciones auditadas.
+RN-06
+Recetas vinculadas a consultas; prescribir no equivale a vender.
+RN-07
+No se permitirán existencias negativas, productos vencidos ni descuentos duplicados.
+RN-08
+Cada cita y venta tendrá identificador único; no se cobrará dos veces el mismo servicio realizado.
+RN-09
+El estado clínico y el estado de pago serán independientes: pendiente, pagado o no aplica; anulaciones trazables.
+RN-10
+El cliente podrá comprar todos, algunos o ninguno de los medicamentos; se admitirán ventas sin cita.
+RN-11
+Precios autorizados e históricos; caja abierta y cajero identificado para cada venta.
+RN-12
+Venta, pago y movimiento de inventario se confirmarán de forma consistente, sin duplicación ante reintentos.
+RN-13
+Una valoración por consulta completada; publicación moderada.
+
+10. Calidad, desarrollo y validación
+Requerimientos no funcionales
+Seguridad: contraseñas protegidas, sesiones seguras, permisos por rol y por registro, archivos clínicos privados y auditoría. Usabilidad: interfaces adaptables, navegación clara, formularios accesibles y mensajes de error comprensibles. Integridad: validaciones, transacciones y prevención de duplicados. Mantenibilidad: módulos separados y documentación. Disponibilidad: copias de seguridad y recuperación verificable. Rendimiento: paginación y tiempos de respuesta adecuados, medidos durante las pruebas.
+Fases de implementación
+Fase
+Entregable
+1. Análisis y diseño
+Requerimientos validados, casos de uso, modelo de datos e interfaces.
+2. Fundamentos
+Autenticación, roles, portal público, propietarios y mascotas.
+3. Agenda
+Disponibilidad, citas, estados y notificaciones.
+4. Clínica
+Expediente, consultas, recetas, vacunas y exámenes.
+5. Inventario y caja
+Lotes, movimientos, ventas, cobros y comprobantes.
+6. Administración
+Paneles, estadísticas, quejas y reportes.
+7. Validación
+Pruebas integrales, usabilidad, correcciones y documentación.
+Criterios de aceptación
+Demostrar el flujo completo desde una cuenta verificada hasta el cobro y actualización de inventario; impedir doble reserva y doble cobro; verificar compras parciales de recetas y ventas sin cita; comprobar alertas de vencimiento, permisos, archivos privados, notificaciones y concordancia de reportes con las transacciones registradas.
+Decisiones pendientes de validación
+Confirmar clínica, servicios y campos ya definidos, horarios y descansos, plazo de reserva pendiente, políticas de precios y anulaciones, umbrales de alertas, retención de datos y formato académico institucional. Se propone una sucursal, cuatro roles, citas de una hora y cobro posterior a la atención. Las tecnologías y el cronograma definitivo se seleccionarán después de validar el alcance.
+Conclusión: el valor del prototipo reside en integrar la atención clínica con la operación comercial, manteniendo trazabilidad, seguridad y responsabilidades diferenciadas.

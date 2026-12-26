@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacio de consulta médica — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- BARRA LATERAL DEL MÉDICO VETERINARIO -->
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-charcoal text-on-charcoal min-h-[1024px] shrink-0 justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-20 px-xl flex items-center border-b border-on-charcoal/15">
+          <a href="#dashboard-medico" class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal tracking-tight flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Panel Médico Veterinario
+            </span>
+          </a>
+        </div>
+
+        <nav aria-label="Navegación clínica" class="px-md py-xl flex flex-col gap-xs">
+          <a href="#dashboard-medico" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Inicio clínico</span>
+          </a>
+          <a href="#agenda-medico" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Agenda y citas</span>
+          </a>
+          <a href="#pacientes-expedientes" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="folder-heart" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Pacientes y expedientes</span>
+          </a>
+          <a href="#consulta-activa" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label bg-primary text-on-primary">
+            <i data-lucide="stethoscope" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Consulta médica</span>
+          </a>
+          <a href="#herramientas-clinicas" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="calculator" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Herramientas clínicas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-on-charcoal/15 flex flex-col gap-md">
+        <div class="flex items-center gap-md px-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5EMUZsNeE6h8H-XO5-41JglGfDv2kqA2GOg14dM6m_C9Rmc-4EfQ_FpV0ZH5uYDKdD1vNhvSXl4cKW8tMWp8YQeJqEUctWhrJXhvAl7-hdfhBFAqWkBfwtn3OE1fKkm5pcYdvVOyZXHR6DrclXq9OY2uIm6vYb7APbT4QWWfnkoP5Y4DmIW3GsMewVqz88ggypE73W-Siidip73f3D3c0BvtYPtWJ9nU-xcrysQ" alt="Dr. Javier Estrada" class="w-10 h-10 rounded-sm object-cover border border-on-charcoal/25 shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal">Dr. Javier Estrada</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/75">Medicina General</span>
+          </div>
+        </div>
+        <a href="#iniciar-sesion" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-sm rounded-sm font-label text-nav-label text-on-charcoal/80 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- BARRA SUPERIOR CONTEXTUAL DE CONSULTA -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline px-lg md:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú clínico" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB9uOXuv6TfueZbl5Z3dURiOzPxN8VuE0O9s8Xrm67RZf2H-mN_zOx-AUYY8CoC_cTZdGnG5zcTdGKLtedLT04Fg050vh5i11wxfBq2fGnIA2luhd9QSWdJMyP_RqXitjOqM8n151Aqvw7k_EltlxCD9f3xqZlrt7a_-dZ0Q2a04ovdvXFAOUK-DpHrpxCHMUwR5ta1FxkcCqUA0o17W0EagHeoP_xcGvfZ8nIxxwf_9qF" alt="Canela" class="w-11 h-11 rounded-sm object-cover border border-outline shrink-0">
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Consulta: Canela</h1>
+              <span data-design-text-token="micro" class="font-micro text-micro bg-warning-bg text-warning px-sm py-0.5 rounded-sm">En atención</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">Cita EF-2026-014</span>
+            </div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Perro, Mestiza · 3 años · Propietaria: María José Centeno</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" id="save-draft-btn" class="bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-surface-secondary">
+            Guardar borrador
+          </button>
+          <button type="button" id="finish-consult-btn" class="bg-primary text-on-primary font-label text-button-label px-lg py-sm rounded-sm hover:bg-charcoal">
+            Finalizar y emitir receta
+          </button>
+        </div>
+      </header>
+
+      <!-- MENÚ MÓVIL -->
+      <div id="mobile-menu" hidden class="lg:hidden bg-charcoal text-on-charcoal px-lg py-xl border-b border-on-charcoal/15">
+        <nav aria-label="Navegación clínica móvil" class="flex flex-col gap-sm">
+          <a href="#dashboard-medico" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Inicio clínico</a>
+          <a href="#agenda-medico" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Agenda y citas</a>
+          <a href="#pacientes-expedientes" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Pacientes y expedientes</a>
+          <a href="#consulta-activa" data-design-text-token="nav-label" class="font-label text-nav-label text-on-primary bg-primary px-md py-sm rounded-sm">Consulta médica</a>
+          <a href="#herramientas-clinicas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Herramientas clínicas</a>
+        </nav>
+      </div>
+
+      <!-- ESPACIO DE CONSULTA DE 3 ÁREAS -->
+      <main class="flex-1 p-lg md:p-xl max-w-[1320px] w-full mx-auto flex flex-col gap-lg">
+
+        <div id="consult-alert" hidden class="bg-success-bg text-success px-lg py-md rounded-sm flex items-center gap-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Consulta guardada y receta enviada a Farmacia y Caja para despacho.</span>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+
+          <!-- ÁREA 1 (IZQUIERDA): RESUMEN Y ANTECEDENTES DEL PACIENTE -->
+          <section aria-label="Resumen clínico del paciente" class="xl:col-span-3 bg-surface border border-outline rounded-md p-lg flex flex-col gap-lg">
+            <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface border-b border-outline pb-sm">1. Antecedentes</h2>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Expediente</span>
+              <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">EXP-2024-089</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Alergias conocidas</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ninguna reportada</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Vacunas vigentes</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-success">Séxtuple (12/06/2026)</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-warning">Antirrábica vence 22/12/2026</span>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Última consulta (04/11/2026)</span>
+              <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">
+                Peso anterior: 14.2 kg. Control preventivo y desparasitación sin hallazgos anormales.
+              </p>
+            </div>
+          </section>
+
+          <!-- ÁREA 2 (CENTRO): REGISTRO CLÍNICO Y SIGNOS VITALES -->
+          <section aria-label="Registro clínico de la consulta" class="xl:col-span-5 bg-surface border border-outline rounded-md p-lg flex flex-col gap-lg">
+            <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface border-b border-outline pb-sm">2. Registro clínico</h2>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+              <div class="flex flex-col gap-xs">
+                <label for="vital-peso" data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Peso (kg)</label>
+                <input id="vital-peso" type="text" value="14.5" class="w-full bg-surface-base border border-outline rounded-sm px-sm py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="vital-temp" data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Temp. (°C)</label>
+                <input id="vital-temp" type="text" value="38.6" class="w-full bg-surface-base border border-outline rounded-sm px-sm py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="vital-fc" data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">FC (lpm)</label>
+                <input id="vital-fc" type="text" value="96" class="w-full bg-surface-base border border-outline rounded-sm px-sm py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="vital-fr" data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">FR (rpm)</label>
+                <input id="vital-fr" type="text" value="24" class="w-full bg-surface-base border border-outline rounded-sm px-sm py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="clinica-anamnesis" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Anamnesis y hallazgos físicos</label>
+              <textarea id="clinica-anamnesis" rows="3" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">Paciente alerta, hidratación normal, mucosas rosadas. Propietaria reporta leve disminución de apetito en las últimas 24 horas.</textarea>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="clinica-dx" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Diagnóstico clínico</label>
+              <input id="clinica-dx" type="text" value="Gastritis leve aguda sin signos de deshidratación" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="clinica-plan" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Indicaciones para el propietario</label>
+              <textarea id="clinica-plan" rows="3" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">Dieta blanda fraccionada en 3 tomas durante 48 horas. Agua fresca disponible. Control si persiste inapetencia.</textarea>
+            </div>
+          </section>
+
+          <!-- ÁREA 3 (DERECHA): RECETAS Y ÓRDENES -->
+          <section aria-label="Emisión de recetas y órdenes" class="xl:col-span-4 bg-surface border border-outline rounded-md p-lg flex flex-col gap-lg">
+            <div class="flex items-center justify-between border-b border-outline pb-sm">
+              <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">3. Receta y órdenes</h2>
+              <span data-design-text-token="micro" class="font-micro text-micro bg-info-bg text-info px-sm py-0.5 rounded-sm">Envío a farmacia</span>
+            </div>
+
+            <div id="rx-list" class="flex flex-col gap-sm">
+              <div class="bg-surface-base border border-outline rounded-sm p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Sucralfato suspensión 1 g/5 ml</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary tabular-nums">1 frasco</span>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Administrar 3 ml vía oral cada 12 h por 5 días.</span>
+              </div>
+
+              <div class="bg-surface-base border border-outline rounded-sm p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Probiótico canino sobres</span>
+                  <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary tabular-nums">5 sobres</span>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">1 sobre mezclado con el alimento cada 24 h por 5 días.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <label for="rx-med" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Agregar medicamento de farmacia</label>
+              <div class="flex gap-sm">
+                <input id="rx-med" type="text" placeholder="Ej. Omeprazol 10 mg..." class="flex-1 bg-surface border border-outline rounded-sm px-sm py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-primary">
+                <button id="add-rx-btn" type="button" class="bg-surface text-on-surface border border-outline font-label text-button-label px-md py-sm rounded-sm hover:bg-primary-soft shrink-0">Agregar</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Órdenes de laboratorio</span>
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Biometría hemática completa</span>
+              </label>
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Examen coproparasitoscópico</span>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const addRxBtn = document.getElementById('add-rx-btn');
+      const rxInput = document.getElementById('rx-med');
+      const rxList = document.getElementById('rx-list');
+      if (addRxBtn && rxInput && rxList) {
+        addRxBtn.addEventListener('click', () => {
+          const val = rxInput.value.trim();
+          if (!val) return;
+          const item = document.createElement('div');
+          item.className = 'bg-surface-base border border-outline rounded-sm p-md flex flex-col gap-xs';
+          item.innerHTML = `<div class="flex items-center justify-between"><span class="font-label text-nav-label text-on-surface"></span><span class="font-micro text-micro text-on-surface-secondary">1 unidad</span></div><span class="font-caption text-caption text-on-surface-secondary">Según indicación médica.</span>`;
+          item.querySelector('span').textContent = val;
+          rxList.appendChild(item);
+          rxInput.value = '';
+        });
+      }
+
+      const finishBtn = document.getElementById('finish-consult-btn');
+      const alertBox = document.getElementById('consult-alert');
+      if (finishBtn && alertBox) {
+        finishBtn.addEventListener('click', () => {
+          alertBox.hidden = false;
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

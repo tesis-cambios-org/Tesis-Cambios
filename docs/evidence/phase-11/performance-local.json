@@ -1,0 +1,173 @@
+{
+  "environment": "Chrome local, preview 4173/API 3101, sin throttling; navegaciones sucesivas con caché del contexto; sin carga concurrente",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browserVersion": "158.0.8127.109",
+  "nodeVersion": "v24.21.0",
+  "measuredAt": "2026-12-15T14:49:31.677Z",
+  "samples": [
+    {
+      "path": "/",
+      "elapsedMs": 822,
+      "transferBytes": 563548,
+      "domContentLoadedMs": 129,
+      "lcpMs": 372
+    },
+    {
+      "path": "/",
+      "elapsedMs": 611,
+      "transferBytes": 4143,
+      "domContentLoadedMs": 69.69999998807907,
+      "lcpMs": 148
+    },
+    {
+      "path": "/",
+      "elapsedMs": 571,
+      "transferBytes": 4143,
+      "domContentLoadedMs": 48.69999998807907,
+      "lcpMs": 104
+    },
+    {
+      "path": "/servicios",
+      "elapsedMs": 247,
+      "transferBytes": 3363,
+      "domContentLoadedMs": 54.099999994039536,
+      "lcpMs": 164
+    },
+    {
+      "path": "/servicios",
+      "elapsedMs": 179,
+      "transferBytes": 2458,
+      "domContentLoadedMs": 43.19999998807907,
+      "lcpMs": 108
+    },
+    {
+      "path": "/servicios",
+      "elapsedMs": 175,
+      "transferBytes": 2458,
+      "domContentLoadedMs": 60.80000001192093,
+      "lcpMs": 136
+    },
+    {
+      "path": "/nosotros",
+      "elapsedMs": 207,
+      "transferBytes": 41655,
+      "domContentLoadedMs": 46.29999998211861,
+      "lcpMs": 184
+    },
+    {
+      "path": "/nosotros",
+      "elapsedMs": 259,
+      "transferBytes": 2758,
+      "domContentLoadedMs": 58.29999998211861,
+      "lcpMs": 156
+    },
+    {
+      "path": "/nosotros",
+      "elapsedMs": 295,
+      "transferBytes": 2758,
+      "domContentLoadedMs": 72.7999999821186,
+      "lcpMs": 188
+    },
+    {
+      "path": "/opiniones",
+      "elapsedMs": 256,
+      "transferBytes": 3548,
+      "domContentLoadedMs": 53.5,
+      "lcpMs": 192
+    },
+    {
+      "path": "/opiniones",
+      "elapsedMs": 202,
+      "transferBytes": 2643,
+      "domContentLoadedMs": 55.60000002384186,
+      "lcpMs": 164
+    },
+    {
+      "path": "/opiniones",
+      "elapsedMs": 258,
+      "transferBytes": 2643,
+      "domContentLoadedMs": 39.599999994039536,
+      "lcpMs": 200
+    }
+  ],
+  "api": [
+    {
+      "path": "/health",
+      "elapsedMs": 15,
+      "bytes": 101
+    },
+    {
+      "path": "/health",
+      "elapsedMs": 8,
+      "bytes": 101
+    },
+    {
+      "path": "/health",
+      "elapsedMs": 13,
+      "bytes": 101
+    },
+    {
+      "path": "/health",
+      "elapsedMs": 8,
+      "bytes": 101
+    },
+    {
+      "path": "/health",
+      "elapsedMs": 8,
+      "bytes": 101
+    },
+    {
+      "path": "/public/content",
+      "elapsedMs": 11,
+      "bytes": 12
+    },
+    {
+      "path": "/public/content",
+      "elapsedMs": 10,
+      "bytes": 12
+    },
+    {
+      "path": "/public/content",
+      "elapsedMs": 11,
+      "bytes": 12
+    },
+    {
+      "path": "/public/content",
+      "elapsedMs": 9,
+      "bytes": 12
+    },
+    {
+      "path": "/public/content",
+      "elapsedMs": 10,
+      "bytes": 12
+    },
+    {
+      "path": "/public/reviews",
+      "elapsedMs": 10,
+      "bytes": 185
+    },
+    {
+      "path": "/public/reviews",
+      "elapsedMs": 9,
+      "bytes": 185
+    },
+    {
+      "path": "/public/reviews",
+      "elapsedMs": 12,
+      "bytes": 185
+    },
+    {
+      "path": "/public/reviews",
+      "elapsedMs": 9,
+      "bytes": 185
+    },
+    {
+      "path": "/public/reviews",
+      "elapsedMs": 7,
+      "bytes": 185
+    }
+  ]
+}

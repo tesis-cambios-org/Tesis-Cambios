@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del propietario — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .banner-scrim {
+      background: linear-gradient(90deg, rgba(37, 47, 54, 0.92) 0%, rgba(37, 47, 54, 0.74) 58%, rgba(37, 47, 54, 0.28) 100%);
+    }
+    @media (max-width: 767px) {
+      .banner-scrim {
+        background: linear-gradient(180deg, rgba(37, 47, 54, 0.80) 0%, rgba(37, 47, 54, 0.90) 65%, rgba(37, 47, 54, 0.95) 100%);
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ENCABEZADO DEL PORTAL DEL PROPIETARIO -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="#portal-publico" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <nav aria-label="Navegación del propietario" class="hidden xl:flex items-center gap-xl">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change inline-flex items-center gap-xs">
+            Notificaciones
+            <span class="inline-flex items-center justify-center px-xs py-0.5 text-micro font-micro bg-primary-soft text-on-primary-soft rounded-full tabular-nums">2</span>
+          </a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-primary border-b-2 border-brand-orange py-xs">Perfil</a>
+        </nav>
+
+        <div class="hidden xl:flex items-center gap-md">
+          <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="button-label">Agendar cita</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú del propietario" class="xl:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="xl:hidden bg-surface border-t border-outline px-lg py-xl">
+        <nav aria-label="Navegación móvil del propietario" class="flex flex-col gap-md">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Notificaciones (2)</a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-primary py-sm border-b border-outline">Perfil</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BANNER COMPACTO -->
+      <section aria-label="Encabezado de perfil del propietario" class="relative w-full min-h-[180px] md:h-[190px] bg-charcoal overflow-hidden rounded-none">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD09EgUOFJudUKuMZUnCK0F89tDiTYPXjyvYGLggNcyfRHYn7kbwIAv7xCNLVZ3fPW6pdFs9uaBzyMtUIih8ksTemXGvgMhU-1J6Nt-ho9mpq3TZe1Z3HaM6_nwoRXzoXnAqYDCjMEncs6Z6GAhtcwhX7G5JWPnKH88OkdVlW9TS4PtsCj-eOwDlhOCNM-vOda-3PBCglHl8PJy7Y2mD08UuCvNzo35AeJPhwQWEZdaS716FEP51gVtEg" alt="Perfil del propietario en El Flaco" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="banner-scrim absolute inset-0" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-lg md:px-2xl h-full min-h-[180px] py-xl flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-charcoal">
+              Mi perfil
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal">
+              Administra tus datos de contacto en Chinandega, tus preferencias de recordatorios y la seguridad de tu cuenta.
+            </p>
+          </div>
+          <div class="bg-charcoal/85 px-lg py-md rounded-sm border border-on-charcoal/20 flex items-center gap-md">
+            <img id="banner-owner-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrBIoMFSy7t3MYpUrBiaY4g6IMQ6frVMHJVfm1O4O8lQUYJf6Xabhty78xwVbkqLyZPklxYLoP4M3V0XAsY3fkpZAvvxlpiBi1TSi0ctXXTtCODVXDldtW7FIi8Vm9F61u8nh9vGFf-i8X9NTlQWtNABHAYVWZQ12t8t9-IqLHERn9UhR8J2LvNbknq75LFuAjwwcWBFpECfG-Q86nLUAnits2CfkFhbGx1bkueb2Pk7Wn70IqpdBZT41Q" alt="Foto de perfil de María José Centeno" class="w-11 h-11 rounded-sm object-cover border border-on-charcoal/30 shrink-0">
+            <div>
+              <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 block">Propietaria verificada</span>
+              <span data-design-text-token="content-heading" class="font-content text-content-heading text-on-charcoal">María José Centeno</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIGURACIÓN Y DATOS DEL PROPIETARIO (C29) -->
+      <section class="py-2xl md:py-3xl">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+          <!-- DATOS PERSONALES Y CONTACTO -->
+          <form id="perfil-form" class="lg:col-span-8 bg-surface border border-outline rounded-md p-xl md:p-2xl flex flex-col gap-2xl" novalidate>
+            <div class="flex flex-col gap-xs border-b border-outline pb-lg">
+              <h2 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Datos personales y de contacto</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                Esta información se utiliza para confirmar citas y comunicarnos contigo en caso de urgencia clínica.
+              </p>
+            </div>
+
+            <!-- Foto de perfil del propietario -->
+            <div class="flex flex-wrap items-center justify-between gap-lg bg-surface-base border border-outline rounded-md p-lg">
+              <div class="flex items-center gap-lg">
+                <div class="relative w-20 h-20 rounded-md overflow-hidden border border-outline bg-surface-secondary flex items-center justify-center shrink-0">
+                  <img id="owner-avatar-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrBIoMFSy7t3MYpUrBiaY4g6IMQ6frVMHJVfm1O4O8lQUYJf6Xabhty78xwVbkqLyZPklxYLoP4M3V0XAsY3fkpZAvvxlpiBi1TSi0ctXXTtCODVXDldtW7FIi8Vm9F61u8nh9vGFf-i8X9NTlQWtNABHAYVWZQ12t8t9-IqLHERn9UhR8J2LvNbknq75LFuAjwwcWBFpECfG-Q86nLUAnits2CfkFhbGx1bkueb2Pk7Wn70IqpdBZT41Q" alt="Foto de perfil de María José Centeno" class="w-full h-full object-cover">
+                  <span id="owner-avatar-fallback" hidden data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface-secondary">MJ</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Foto de perfil</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Visible en tu portal y para el equipo clínico. Formato JPG o PNG (máx. 5 MB).</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <input id="owner-photo-input" type="file" accept="image/png, image/jpeg, image/webp" class="hidden">
+                <label for="owner-photo-input" class="cursor-pointer inline-flex items-center justify-center gap-sm bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-primary-soft">
+                  <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="button-label">Cambiar foto</span>
+                </label>
+                <button id="owner-photo-remove" type="button" class="inline-flex items-center justify-center gap-sm bg-surface text-on-surface-secondary border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-surface-secondary">
+                  <span data-design-text-token="button-label">Quitar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label for="perfil-nombre" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Nombre completo</label>
+                <input id="perfil-nombre" type="text" value="María José Centeno" class="w-full bg-surface border border-outline rounded-sm px-md py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="perfil-correo" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Correo electrónico</label>
+                <input id="perfil-correo" type="email" value="mariajose.centeno@demo.ni" class="w-full bg-surface border border-outline rounded-sm px-md py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="perfil-telefono" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Teléfono móvil (WhatsApp)</label>
+                <input id="perfil-telefono" type="tel" value="+505 8842-1930" class="w-full bg-surface border border-outline rounded-sm px-md py-md font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="perfil-departamento" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Ciudad / Departamento</label>
+                <input id="perfil-departamento" type="text" value="Chinandega, Nicaragua" class="w-full bg-surface border border-outline rounded-sm px-md py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="perfil-direccion" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Dirección de referencia</label>
+              <input id="perfil-direccion" type="text" value="Reparto El Calvario, de la iglesia 2 cuadras al norte" class="w-full bg-surface border border-outline rounded-sm px-md py-md font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <!-- Preferencias de recordatorios -->
+            <div class="flex flex-col gap-md border-t border-outline pt-xl">
+              <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Preferencias de avisos</h3>
+              <label class="flex items-start gap-md cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="flex flex-col">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Recordatorios de citas (24 horas antes)</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Recibe aviso en tu correo y dentro del portal antes de cada cita.</span>
+                </span>
+              </label>
+              <label class="flex items-start gap-md cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="flex flex-col">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Alertas de vacunación y desparasitación</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Te avisaremos cuando falten 7 días para el próximo refuerzo de tus mascotas.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-md pt-sm">
+              <div id="perfil-saved" hidden class="bg-success-bg text-success px-md py-sm rounded-sm flex items-center gap-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="caption" class="font-caption text-caption">Cambios guardados en tu perfil.</span>
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal ml-auto">
+                <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="button-label">Guardar cambios</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- COLUMNA DERECHA: RESUMEN DE CUENTA Y SEGURIDAD -->
+          <aside class="lg:col-span-4 flex flex-col gap-lg">
+            <div class="bg-surface border border-outline rounded-md p-xl flex flex-col gap-md">
+              <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Resumen de cuenta</h2>
+              <div class="flex items-center justify-between py-sm border-b border-outline">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Mascotas registradas</span>
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">3</span>
+              </div>
+              <div class="flex items-center justify-between py-sm border-b border-outline">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Correo verificado</span>
+                <span data-design-text-token="micro" class="font-micro text-micro bg-success-bg text-success px-sm py-0.5 rounded-sm">Activo</span>
+              </div>
+              <div class="flex items-center justify-between py-sm">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Miembro desde</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface tabular-nums">14/03/2025</span>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline rounded-md p-xl flex flex-col gap-md">
+              <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">Seguridad</h2>
+              <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">
+                Última actualización de contraseña: <span class="tabular-nums">02/10/2026</span>
+              </p>
+              <a href="#restablecer-contrasena" class="w-full inline-flex items-center justify-center gap-sm bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-md rounded-sm hover:bg-surface-secondary">
+                <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="button-label">Cambiar contraseña</span>
+              </a>
+              <a href="#iniciar-sesion" class="w-full inline-flex items-center justify-center gap-sm bg-surface text-error border border-outline font-label text-button-label px-lg py-md rounded-sm hover:bg-error-bg">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="button-label">Cerrar sesión</span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER COMPARTIDO -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-3xl grid grid-cols-1 md:grid-cols-12 gap-2xl border-b border-on-charcoal/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Clínica y Farmacia Veterinaria
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal/80 max-w-sm">
+            Atención veterinaria y farmacia clínica en Chinandega, Nicaragua.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Portal y clínica</h3>
+          <div class="grid grid-cols-2 gap-sm">
+            <a href="#mis-mascotas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis mascotas</a>
+            <a href="#mis-citas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis citas</a>
+            <a href="#servicios" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Servicios</a>
+            <a href="#equipo" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nuestro equipo</a>
+            <a href="#nosotros" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nosotros</a>
+            <a href="#contacto" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Contacto</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Contacto</h3>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">Chinandega, Nicaragua</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 tabular-nums">+505 2341-0000</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">info@elflaco.demo.ni</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75">
+          © 2026 Clínica y Farmacia Veterinaria El Flaco. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-xl">
+          <a href="#privacidad" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Política de privacidad</a>
+          <a href="#terminos" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const photoInput = document.getElementById('owner-photo-input');
+      const photoPreview = document.getElementById('owner-avatar-preview');
+      const bannerAvatar = document.getElementById('banner-owner-avatar');
+      const photoFallback = document.getElementById('owner-avatar-fallback');
+      const photoRemove = document.getElementById('owner-photo-remove');
+
+      if (photoInput && photoPreview && photoFallback) {
+        photoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const src = String(ev.target.result || '');
+            photoPreview.src = src;
+            photoPreview.hidden = false;
+            photoFallback.hidden = true;
+            if (bannerAvatar) {
+              bannerAvatar.src = src;
+              bannerAvatar.hidden = false;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (photoRemove && photoPreview && photoFallback) {
+        photoRemove.addEventListener('click', () => {
+          photoPreview.hidden = true;
+          photoFallback.hidden = false;
+          if (bannerAvatar) bannerAvatar.hidden = true;
+          if (photoInput) photoInput.value = '';
+        });
+      }
+
+      const perfilForm = document.getElementById('perfil-form');
+      if (perfilForm) {
+        perfilForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const saved = document.getElementById('perfil-saved');
+          if (saved) saved.hidden = false;
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

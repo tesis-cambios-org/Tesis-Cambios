@@ -1,0 +1,30 @@
+{
+  "name": "@el-flaco/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "db:migrate": "tsx src/cli/migrate.ts",
+    "mail:read": "tsx src/cli/mail.ts",
+    "admin:bootstrap": "tsx src/cli/bootstrap-admin.ts"
+  },
+  "dependencies": {
+    "@el-flaco/contracts": "*",
+    "@node-rs/argon2": "2.2.2",
+    "better-auth": "1.7.30",
+    "fastify": "^5.6.2",
+    "kysely": "0.29.9",
+    "nodemailer": "10.6.6",
+    "pg": "8.23.1",
+    "sharp": "0.35.6",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1"
+  }
+}

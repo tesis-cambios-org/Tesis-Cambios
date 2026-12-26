@@ -1,0 +1,1542 @@
+# DESARROLLO INTEGRAL — CLÍNICA Y FARMACIA VETERINARIA EL FLACO
+
+## 1. Contexto y objetivo
+
+Actúa como un ingeniero de software senior, arquitecto de software, desarrollador full stack y especialista en diseño UI/UX.
+
+Vamos a desarrollar una aplicación web integral para **Clínica y Farmacia Veterinaria El Flaco**, ubicada en Chinandega, Nicaragua.
+
+El proyecto corresponde a un prototipo funcional para una tesis, pero quiero que tenga una estructura profesional, organizada, mantenible y escalable, permitiendo que posteriormente pueda evolucionar hacia un sistema de producción.
+
+No quiero simplemente convertir una plantilla HTML en una aplicación. Quiero construir un producto digital sólido, utilizando los diseños proporcionados como punto de partida y mejorándolos cuando sea necesario.
+
+El desarrollo deberá realizarse por fases, evitando implementar todo simultáneamente sin una estructura clara.
+
+---
+
+## 2. Archivos proporcionados
+
+Adjuntaré dos recursos principales:
+
+### Archivo HTML o conjunto de plantillas HTML
+
+Contiene las propuestas visuales y las interfaces que servirán como referencia para desarrollar el frontend.
+
+Deberás analizar:
+
+- Diseños existentes.
+- Distribución de las pantallas.
+- Tipografía.
+- Paleta cromática.
+- Navegación.
+- Banners.
+- Componentes.
+- Formularios.
+- Tablas.
+- Animaciones.
+- Contenedores.
+- Espaciados.
+- Iconografía.
+- Comportamiento responsive.
+- Consistencia entre pantallas.
+
+No copies literalmente todo el código HTML.
+
+Utilízalo como referencia visual y transforma su contenido en componentes reutilizables, mantenibles y correctamente estructurados.
+
+### Documento de requerimientos del sistema
+
+Contiene el giro del negocio, los objetivos del proyecto, las funcionalidades, los módulos, los roles y las reglas de negocio que deberá cumplir la aplicación.
+
+Este documento será la referencia funcional principal.
+
+Deberás comprenderlo completamente antes de comenzar a implementar funcionalidades.
+
+No ignores los requerimientos del documento simplemente porque alguna funcionalidad no aparece representada en las plantillas HTML.
+
+---
+
+## 3. Prioridad de las referencias
+
+Utiliza el siguiente orden de prioridad:
+
+1. Documento de requerimientos: funcionalidades, reglas de negocio, roles y alcance.
+2. Instrucciones de este prompt: arquitectura, metodología, calidad y criterios de desarrollo.
+3. Plantillas HTML: identidad visual, composición y referencias de interfaz.
+4. Tu criterio técnico y de diseño: mejoras justificadas que no contradigan los puntos anteriores.
+
+Si encuentras una diferencia entre el documento y las plantillas HTML, prioriza el documento en los aspectos funcionales.
+
+Si una plantilla contiene elementos que no corresponden al propósito de la pantalla, elimínalos o reorganízalos.
+
+Si falta una interfaz necesaria, créala utilizando el sistema de diseño establecido.
+
+Si existe una contradicción importante que afecte las reglas de negocio, la seguridad o la arquitectura, consúltame antes de tomar una decisión irreversible.
+
+Para decisiones menores de diseño, organización o implementación, puedes utilizar tu criterio profesional sin solicitar autorización constantemente.
+
+---
+
+# BLOQUE I — ANÁLISIS Y PLANIFICACIÓN
+
+## 4. Revisión inicial obligatoria
+
+Antes de escribir código, revisa completamente los archivos adjuntos y el repositorio existente, si lo hubiera.
+
+Identifica:
+
+- Tecnologías utilizadas.
+- Estructura actual del proyecto.
+- Pantallas disponibles.
+- Pantallas faltantes.
+- Componentes repetidos.
+- Inconsistencias visuales.
+- Problemas de distribución.
+- Problemas responsive.
+- Funcionalidades existentes.
+- Funcionalidades pendientes.
+- Dependencias entre módulos.
+- Requerimientos funcionales.
+- Requerimientos no funcionales.
+- Roles y permisos.
+- Entidades principales.
+- Flujos de información.
+- Posibles riesgos técnicos.
+
+No asumas que todas las plantillas están correctamente diseñadas.
+
+Evalúa cuáles pueden reutilizarse directamente, cuáles necesitan mejoras y cuáles deben reconstruirse.
+
+Presenta una clasificación de las interfaces:
+
+- Reutilizable.
+- Requiere ajustes menores.
+- Requiere reorganización.
+- Requiere reconstrucción.
+- No corresponde al alcance.
+- Pantalla pendiente de crear.
+
+---
+
+## 5. Arquitectura del proyecto
+
+Propón una arquitectura adecuada para el alcance del sistema.
+
+Si el repositorio ya utiliza tecnologías correctamente establecidas, procura conservarlas.
+
+No cambies el framework o las tecnologías existentes sin una justificación técnica importante.
+
+Si el proyecto todavía no tiene una arquitectura definida, propón una alternativa moderna, mantenible y adecuada para una tesis funcional.
+
+La arquitectura deberá permitir:
+
+- Separación de responsabilidades.
+- Componentes reutilizables.
+- Módulos independientes.
+- Tipado consistente.
+- Validaciones centralizadas.
+- Gestión de autenticación.
+- Control de permisos.
+- Integración con backend.
+- Persistencia de datos.
+- Manejo de errores.
+- Escalabilidad.
+- Pruebas.
+- Despliegue futuro.
+
+Procura que el frontend y el backend puedan evolucionar, actualizarse y desplegarse de manera independiente, sin impedir que puedan desarrollarse conjuntamente cuando sea conveniente.
+
+Evita acoplar directamente los componentes visuales con la lógica de acceso a datos.
+
+No implementes una arquitectura innecesariamente compleja para el tamaño actual del proyecto.
+
+Busca un equilibrio entre simplicidad, calidad y capacidad de crecimiento.
+
+---
+
+# BLOQUE II — DISEÑO Y EXPERIENCIA DE USUARIO
+
+## 6. Referencia visual principal
+
+Utiliza la pantalla principal del portal público incluida en los archivos HTML como referencia inicial de identidad visual.
+
+Analiza especialmente:
+
+- Tipografía.
+- Colores.
+- Encabezado.
+- Banners.
+- Botones.
+- Proporciones.
+- Espaciados.
+- Tratamiento fotográfico.
+- Jerarquía visual.
+- Composición de secciones.
+
+Si la pantalla principal tiene problemas, puedes mejorarla antes de convertirla en la referencia definitiva.
+
+Una vez establecida la identidad visual, aplícala de manera consistente en todas las interfaces.
+
+No permitas que cada módulo parezca una aplicación diferente.
+
+---
+
+## 7. Libertad para mejorar los diseños
+
+Tienes autorización para realizar mejoras visuales y funcionales sobre las plantillas proporcionadas.
+
+Puedes:
+
+- Reorganizar contenedores.
+- Mejorar alineaciones.
+- Ajustar márgenes y espaciados.
+- Corregir proporciones.
+- Eliminar elementos innecesarios.
+- Simplificar interfaces.
+- Mejorar formularios.
+- Mejorar tablas.
+- Reorganizar la navegación.
+- Optimizar fotografías.
+- Mejorar botones.
+- Corregir problemas de contraste.
+- Unificar componentes.
+- Mejorar animaciones.
+- Adaptar interfaces a diferentes dispositivos.
+- Crear interfaces faltantes.
+- Corregir inconsistencias entre pantallas.
+
+No realices un rediseño completo sin necesidad.
+
+Conserva los aspectos visuales que funcionan correctamente y mejora aquellos que afectan la calidad, organización o experiencia de usuario.
+
+No agregues elementos simplemente para llenar espacios vacíos.
+
+La prioridad es obtener una aplicación profesional, cómoda y funcional.
+
+---
+
+## 8. Sistema de diseño centralizado
+
+Construye un sistema de diseño reutilizable para toda la aplicación.
+
+Centraliza:
+
+- Colores.
+- Tipografía.
+- Tamaños tipográficos.
+- Espaciados.
+- Bordes.
+- Radios.
+- Sombras.
+- Iconografía.
+- Estados interactivos.
+- Puntos de ruptura responsive.
+- Animaciones.
+- Capas de profundidad.
+- Estilos de formularios.
+- Estilos de tablas.
+- Estilos de botones.
+
+Evita repetir estilos directamente en cada pantalla.
+
+Utiliza variables CSS, design tokens o los mecanismos adecuados según las tecnologías del proyecto.
+
+Los cambios globales deberán poder realizarse desde una ubicación centralizada.
+
+---
+
+## 9. Tipografía global
+
+Este apartado es especialmente importante.
+
+He realizado modificaciones tipográficas en las plantillas proporcionadas.
+
+Por lo tanto, no impongas automáticamente una tipografía diferente ni utilices una fuente predeterminada sin revisar los archivos.
+
+Identifica la familia tipográfica utilizada en la pantalla principal y utilízala como referencia para toda la aplicación.
+
+Comprueba:
+
+- Familia tipográfica.
+- Pesos disponibles.
+- Interlineado.
+- Espaciado entre caracteres.
+- Tamaños.
+- Jerarquía.
+- Legibilidad.
+
+Unifica la tipografía en:
+
+- Portal público.
+- Autenticación.
+- Portal del propietario.
+- Panel veterinario.
+- Panel de caja.
+- Panel administrativo.
+- Inventario.
+- Reportes.
+- Formularios.
+- Tablas.
+- Botones.
+- Modales.
+- Notificaciones.
+
+No utilices familias tipográficas diferentes de manera arbitraria.
+
+Si encuentras problemas con la tipografía existente, puedes ajustar sus tamaños, pesos, interlineados y proporciones, conservando su identidad.
+
+Utiliza tamaños fluidos cuando corresponda.
+
+No permitas títulos desproporcionados, textos demasiado pequeños o diferencias visuales injustificadas entre módulos.
+
+---
+
+## 10. Paleta cromática y jerarquía de colores
+
+Utiliza la paleta de las plantillas proporcionadas como referencia inicial, conservando el naranja como color distintivo de la identidad de El Flaco.
+
+Si existen inconsistencias entre pantallas, unifica la paleta tomando como referencia la pantalla principal.
+
+Como dirección cromática complementaria, puedes considerar:
+
+- Naranja principal: #E86F25.
+- Naranja profundo: #C45118.
+- Naranja secundario: #F49B59.
+- Naranja suave: #FCE8D9.
+- Azul carbón: #252F36.
+- Fondo cálido: #F8F7F4.
+- Superficie blanca: #FFFFFF.
+- Superficie secundaria: #F0EEEA.
+- Bordes: #E1DED8.
+- Texto secundario: #626B70.
+
+Estos valores son referencias y no deberán sustituir automáticamente una paleta posterior que ya esté correctamente establecida en los archivos HTML.
+
+Mantén una jerarquía cromática clara:
+
+- Colores neutros para fondos y áreas de trabajo.
+- Blanco para superficies funcionales.
+- Tonos oscuros para estructura y legibilidad.
+- Naranja para identidad, acciones principales y elementos seleccionados.
+- Colores suaves para información contextual.
+- Colores semánticos para errores, advertencias, éxito e información.
+
+No utilices naranja en todos los componentes.
+
+No conviertas cada tarjeta en una superficie de color.
+
+Verifica el contraste de textos, botones y estados.
+
+---
+
+## 11. Jerarquía de contenedores
+
+Revisa cuidadosamente la distribución de todas las interfaces.
+
+Establece los siguientes niveles visuales:
+
+### Nivel 0 — Fondo general
+
+Superficie base de la aplicación.
+
+### Nivel 1 — Estructura principal
+
+Encabezados, banners, navegación lateral, footer y secciones protagonistas.
+
+### Nivel 2 — Áreas de contenido
+
+Formularios, tablas, listados, expedientes y espacios de trabajo.
+
+### Nivel 3 — Entidades individuales
+
+Tarjetas de mascotas, veterinarios, citas, productos y documentos cuando sean necesarias.
+
+### Nivel 4 — Información contextual
+
+Alertas, recordatorios, resúmenes, ayudas y estados.
+
+### Nivel 5 — Controles
+
+Botones, filtros, campos, selectores, pestañas y acciones.
+
+No conviertas todas las secciones en tarjetas.
+
+Evita tarjetas dentro de tarjetas sin justificación.
+
+No utilices contenedores excesivamente grandes para mostrar poca información.
+
+No establezcas alturas fijas cuando el contenido pueda variar.
+
+Aprovecha correctamente el espacio disponible.
+
+Agrupa la información relacionada y utiliza divisores cuando sean suficientes.
+
+Mantén una jerarquía clara entre contenido principal y secundario.
+
+---
+
+## 12. Distribución y aprovechamiento del espacio
+
+Revisa cada pantalla para garantizar que todos sus elementos encajen correctamente.
+
+Corrige:
+
+- Márgenes inconsistentes.
+- Espacios vacíos excesivos.
+- Contenedores desproporcionados.
+- Textos cortados.
+- Elementos superpuestos.
+- Botones mal alineados.
+- Fotografías deformadas.
+- Tablas demasiado estrechas.
+- Formularios innecesariamente largos.
+- Encabezados repetidos.
+- Componentes con alturas incorrectas.
+- Desbordamientos horizontales.
+- Distribuciones que dificulten la navegación.
+
+Utiliza CSS Grid y Flexbox de manera adecuada, o los mecanismos equivalentes del framework utilizado.
+
+No dependas excesivamente de posiciones absolutas para organizar contenido.
+
+Utiliza dimensiones fluidas y permite que los contenedores crezcan según su contenido.
+
+La interfaz deberá mantenerse correctamente organizada incluso cuando cambien los datos.
+
+Prueba nombres largos, descripciones extensas, tablas con múltiples registros y formularios con errores de validación.
+
+---
+
+## 13. Arquitectura visual compartida
+
+Establece tres estructuras principales.
+
+### Portal público
+
+- Encabezado compartido.
+- Banner compartido.
+- Contenido específico.
+- Footer compartido.
+
+### Portal del propietario
+
+- Encabezado adaptado al usuario autenticado.
+- Banner compartido.
+- Navegación contextual.
+- Contenido funcional.
+- Footer compartido.
+
+El propietario deberá sentir que continúa dentro del mismo portal después de iniciar sesión.
+
+No conviertas esta experiencia en un dashboard administrativo.
+
+### Paneles operativos
+
+Aplicable a veterinarios, cajeros y administradores.
+
+- Navegación lateral.
+- Encabezado funcional.
+- Área principal de trabajo.
+- Acciones y filtros.
+- Paneles contextuales cuando correspondan.
+
+No utilices banners fotográficos promocionales dentro de los paneles operativos.
+
+Reutiliza layouts compartidos en lugar de reconstruir la estructura en cada página.
+
+---
+
+## 14. Banners compartidos y dinámicos
+
+Todas las páginas del portal público y del propietario deberán utilizar el mismo sistema de banners.
+
+Construye un componente reutilizable que permita configurar:
+
+- Título.
+- Descripción.
+- Fotografías.
+- Acciones.
+- Altura.
+- Variante.
+- Punto focal.
+- Transiciones.
+- Comportamiento dinámico.
+
+El banner deberá ocupar completamente el ancho de su contenedor.
+
+Las fotografías deberán llenar el espacio disponible sin deformarse.
+
+Utiliza un comportamiento equivalente a object-fit: cover cuando corresponda.
+
+Evita márgenes accidentales, espacios blancos y fotografías mal recortadas.
+
+El hero principal deberá admitir diferentes fotografías y mensajes mediante transiciones suaves.
+
+Mantén estable la estructura mientras cambia el contenido.
+
+Incluye controles manuales y posibilidad de pausar las transiciones automáticas.
+
+Los banners secundarios deberán conservar el mismo lenguaje visual, adaptando su altura al contexto.
+
+En formularios y pantallas funcionales, utiliza variantes compactas para no desperdiciar espacio ni distraer al usuario.
+
+Respeta las preferencias de movimiento reducido.
+
+---
+
+## 15. Presentación de veterinarios mediante scrollytelling
+
+La sección de veterinarios de la página principal deberá utilizar una experiencia scroll-driven.
+
+No quiero una cuadrícula convencional ni un carrusel automático como sustitución de esta experiencia.
+
+Implementa una composición que permita:
+
+- Mostrar un retrato profesional de gran formato.
+- Presentar nombre, especialidad y descripción.
+- Mantener temporalmente visible la composición mediante sticky o pinning.
+- Cambiar progresivamente de veterinario según el desplazamiento.
+- Sincronizar fotografías y textos.
+- Mostrar un indicador de progreso.
+- Reproducir las transiciones en sentido inverso al subir.
+- Liberar naturalmente la sección al finalizar.
+
+Utiliza transiciones suaves de opacidad, máscaras o desplazamientos moderados.
+
+No bloquees artificialmente el desplazamiento.
+
+No provoques saltos de contenido.
+
+En dispositivos móviles, adapta la experiencia para que resulte cómoda y natural.
+
+Si el dispositivo tiene movimiento reducido activado, proporciona una presentación estática completamente accesible.
+
+Puedes utilizar CSS moderno o una biblioteca de animación adecuada, siempre que su incorporación esté justificada y no perjudique el rendimiento.
+
+---
+
+## 16. Fotografías y contenido visual
+
+Recuerda que la veterinaria no está orientada exclusivamente a perros y gatos.
+
+Representa diferentes especies de animales de compañía, como conejos, aves, hámsteres, cobayas y tortugas, cuando corresponda.
+
+Utiliza los recursos visuales existentes cuando tengan suficiente calidad.
+
+Si alguna imagen no es adecuada, puedes sustituirla por un recurso autorizado o un marcador provisional claramente identificado.
+
+No utilices fotografías que se deformen al cambiar de resolución.
+
+No dependas de enlaces externos inestables para recursos esenciales.
+
+Optimiza las imágenes para evitar tiempos de carga innecesarios.
+
+---
+
+## 17. Información de contacto
+
+La clínica está ubicada en Chinandega, Nicaragua.
+
+El apartado de contacto deberá mostrar exclusivamente:
+
+- Dirección.
+- Ubicación.
+- Número telefónico.
+- Correo electrónico para información.
+
+No agregues mapas, formularios de contacto, preguntas frecuentes, promociones ni horarios dentro de este apartado, salvo que posteriormente se soliciten.
+
+No inventes información institucional real.
+
+Utiliza datos provisionales claramente identificados cuando no se disponga de los datos definitivos.
+
+---
+
+## 18. Diseño responsive obligatorio
+
+Toda la aplicación deberá ser responsive.
+
+No quiero únicamente que la página principal funcione correctamente en dispositivos móviles.
+
+Revisa todas las pantallas, componentes y módulos.
+
+Utiliza como resoluciones de referencia:
+
+- 1920 px.
+- 1440 px.
+- 1280 px.
+- 1024 px.
+- 768 px.
+- 390 px.
+- 360 px.
+
+Adapta correctamente:
+
+- Encabezados.
+- Menús.
+- Navegación lateral.
+- Banners.
+- Fotografías.
+- Tipografía.
+- Retículas.
+- Tarjetas.
+- Formularios.
+- Tablas.
+- Calendarios.
+- Gráficos.
+- Modales.
+- Paneles laterales.
+- Botones.
+- Punto de venta.
+- Expedientes clínicos.
+
+En dispositivos móviles:
+
+- Reorganiza las columnas.
+- Ajusta los espaciados.
+- Utiliza navegación adaptable.
+- Mantén los botones accesibles.
+- Evita textos cortados.
+- Evita desbordamientos horizontales generales.
+- Adapta los formularios a una columna cuando corresponda.
+- Permite desplazamiento controlado dentro de tablas complejas.
+
+No reduzcas simplemente el tamaño del diseño de escritorio.
+
+Adapta realmente la composición al dispositivo.
+
+Los paneles operativos podrán priorizar escritorio y tableta, pero deberán mantener una experiencia móvil funcional.
+
+---
+
+# BLOQUE III — FUNCIONALIDAD Y DESARROLLO
+
+## 19. Alcance funcional
+
+Utiliza el documento adjunto como fuente principal de requerimientos.
+
+Como referencia general, el sistema estará compuesto por:
+
+### Portal público
+
+- Página principal.
+- Servicios.
+- Equipo veterinario.
+- Perfiles profesionales.
+- Información institucional.
+- Opiniones.
+- Contacto.
+
+### Autenticación
+
+- Inicio de sesión.
+- Registro de propietarios.
+- Verificación de correo.
+- Recuperación de contraseña.
+- Gestión de sesiones.
+
+### Portal del propietario
+
+- Perfil personal.
+- Registro y gestión de mascotas.
+- Expedientes individuales.
+- Historial clínico.
+- Vacunación.
+- Recetas.
+- Exámenes.
+- Solicitud y gestión de citas.
+- Notificaciones.
+- Valoraciones y quejas.
+- Historial de pagos.
+
+### Panel veterinario
+
+- Agenda.
+- Solicitudes de citas.
+- Confirmación, rechazo y reprogramación.
+- Gestión de pacientes.
+- Expedientes clínicos.
+- Consultas.
+- Diagnósticos.
+- Vacunación.
+- Recetas.
+- Exámenes.
+- Solicitudes de medicamentos.
+- Procedimientos.
+- Estadísticas personales.
+
+### Caja y ventas
+
+- Apertura y cierre de caja.
+- Búsqueda de citas por identificador.
+- Cobro de consultas.
+- Cobro de procedimientos.
+- Venta de medicamentos.
+- Venta independiente de productos.
+- Métodos de pago.
+- Comprobantes.
+- Historial de ventas.
+- Anulaciones autorizadas.
+
+### Administración
+
+- Gestión de personal.
+- Gestión de veterinarios.
+- Horarios y disponibilidad.
+- Propietarios y mascotas.
+- Servicios y precios.
+- Supervisión de citas.
+- Valoraciones y quejas.
+- Supervisión comercial.
+- Gestión de contenido público.
+
+### Farmacia e inventario
+
+- Productos.
+- Categorías.
+- Proveedores.
+- Existencias.
+- Lotes.
+- Vencimientos.
+- Reposición.
+- Movimientos.
+- Ajustes.
+- Alertas.
+
+### Reportes
+
+- Clínicos.
+- Comerciales.
+- Administrativos.
+- Inventario.
+- Caja.
+
+Esta descripción es orientativa.
+
+Contrasta cada módulo con el documento proporcionado antes de implementarlo.
+
+No agregues funcionalidades que contradigan el alcance aprobado.
+
+---
+
+## 20. Funcionalidad progresiva
+
+No quiero que la aplicación sea únicamente una colección de pantallas estáticas.
+
+Cada fase deberá quedar funcional dentro de las posibilidades de la infraestructura disponible.
+
+Implementa progresivamente:
+
+- Navegación.
+- Formularios.
+- Validaciones.
+- Búsquedas.
+- Filtros.
+- Paginación.
+- Modales.
+- Estados.
+- Acciones CRUD.
+- Gestión de datos.
+- Flujos entre módulos.
+- Permisos.
+- Persistencia.
+- Integraciones.
+
+Si el backend todavía no está disponible, utiliza una capa de servicios con datos de demostración centralizados.
+
+No disperses datos ficticios directamente dentro de cada componente.
+
+Define interfaces y contratos que permitan sustituir posteriormente los datos de demostración por peticiones reales.
+
+Si utilizas almacenamiento local temporal, aclara que corresponde exclusivamente al prototipo y no deberá utilizarse para almacenar información clínica sensible o credenciales reales.
+
+No simules que una funcionalidad está conectada a producción cuando todavía utiliza datos de prueba.
+
+---
+
+## 21. Coherencia entre módulos
+
+Los datos deberán mantener coherencia durante todo el flujo.
+
+Por ejemplo:
+
+1. Un propietario registra una mascota.
+2. Solicita una cita para esa mascota.
+3. El veterinario recibe la solicitud.
+4. El veterinario confirma la cita.
+5. La consulta aparece en su agenda.
+6. Se realiza la atención.
+7. Se registra el diagnóstico y tratamiento.
+8. Se emite una receta.
+9. La consulta queda disponible para cobro.
+10. El cajero busca la cita mediante su identificador.
+11. Cobra los servicios y productos realmente adquiridos.
+12. Se actualiza el inventario.
+13. Se genera el comprobante.
+14. El propietario puede consultar su historial.
+15. La administración puede supervisar la operación.
+
+No construyas módulos aislados que utilicen datos incompatibles.
+
+Mantén identificadores, estados y relaciones consistentes.
+
+---
+
+## 22. Roles y seguridad
+
+Implementa los roles establecidos en el documento.
+
+Como referencia inicial:
+
+- Propietario.
+- Veterinario.
+- Cajero.
+- Administrador.
+
+Cada usuario deberá acceder únicamente a las funcionalidades e información autorizadas.
+
+No te limites a ocultar opciones visualmente.
+
+Cuando exista backend, aplica las restricciones también en las rutas, servicios y acceso a datos.
+
+El propietario no podrá modificar expedientes clínicos.
+
+El cajero no deberá acceder al expediente clínico completo.
+
+El administrador no podrá alterar arbitrariamente diagnósticos o recetas.
+
+El registro público deberá estar destinado exclusivamente a propietarios.
+
+Las cuentas del personal deberán ser administradas por usuarios autorizados.
+
+No almacenes contraseñas en texto plano.
+
+No incluyas secretos, credenciales o claves privadas en el repositorio.
+
+Configura correctamente las variables de entorno.
+
+---
+
+## 23. Reglas de negocio
+
+Extrae las reglas de negocio del documento y conviértelas en validaciones reales.
+
+Presta especial atención a:
+
+- Disponibilidad veterinaria.
+- Horarios de citas.
+- Prevención de citas simultáneas.
+- Modificación y cancelación.
+- Prioridad clínica.
+- Reprogramación.
+- Historial de expedientes.
+- Recetas independientes de las ventas.
+- Cobro mediante identificador de cita.
+- Prevención de cobros duplicados.
+- Compra parcial de medicamentos.
+- Existencias disponibles.
+- Vencimientos.
+- Movimientos de inventario.
+- Anulaciones.
+- Permisos.
+- Trazabilidad.
+
+No implementes únicamente restricciones visuales.
+
+Las operaciones críticas deberán validarse también en la lógica de negocio y, cuando corresponda, en la base de datos.
+
+Utiliza transacciones para operaciones que afecten simultáneamente ventas, pagos e inventario.
+
+---
+
+# BLOQUE IV — CALIDAD TÉCNICA
+
+## 24. Componentes reutilizables
+
+Identifica elementos comunes y conviértelos en componentes reutilizables.
+
+Por ejemplo:
+
+- Encabezado.
+- Footer.
+- Banner dinámico.
+- Sidebar.
+- Encabezado de página.
+- Botones.
+- Campos.
+- Selectores.
+- Formularios.
+- Tablas.
+- Filtros.
+- Paginación.
+- Modales.
+- Confirmaciones.
+- Estados.
+- Tarjetas de mascotas.
+- Tarjetas de citas.
+- Indicadores.
+- Notificaciones.
+- Carga de archivos.
+
+Evita componentes gigantes que concentren toda la lógica de una pantalla.
+
+Separa la presentación, la lógica de negocio y el acceso a datos.
+
+No crees abstracciones innecesarias para componentes que solamente se utilizan una vez y no tienen posibilidades razonables de reutilización.
+
+---
+
+## 25. Organización del código
+
+Mantén una estructura clara y predecible.
+
+Organiza el proyecto según sus tecnologías, separando cuando corresponda:
+
+- Rutas.
+- Layouts.
+- Componentes globales.
+- Componentes por módulo.
+- Servicios.
+- Hooks.
+- Tipos.
+- Validaciones.
+- Utilidades.
+- Configuración.
+- Estilos.
+- Recursos estáticos.
+- Pruebas.
+- Documentación.
+
+Utiliza nombres descriptivos.
+
+Evita archivos innecesariamente extensos.
+
+Elimina código duplicado, imports sin utilizar y dependencias innecesarias.
+
+No dejes archivos de prueba, plantillas antiguas o recursos sin utilizar dentro del código de producción.
+
+---
+
+## 26. Rendimiento
+
+Optimiza la aplicación desde el inicio.
+
+Considera:
+
+- Optimización de imágenes.
+- Carga diferida.
+- División de código.
+- Renderizado adecuado.
+- Reducción de dependencias.
+- Prevención de renderizados innecesarios.
+- Consultas eficientes.
+- Paginación.
+- Caché cuando corresponda.
+- Optimización de animaciones.
+
+No sacrifiques el rendimiento por efectos visuales innecesarios.
+
+La aplicación deberá sentirse fluida incluso en dispositivos de gama media.
+
+---
+
+## 27. Accesibilidad
+
+Toma como referencia WCAG 2.2 AA.
+
+Garantiza:
+
+- Contraste suficiente.
+- Etiquetas accesibles.
+- Navegación mediante teclado.
+- Estados de enfoque visibles.
+- Textos alternativos.
+- Formularios comprensibles.
+- Mensajes de error claros.
+- Áreas táctiles cómodas.
+- Estados que no dependan exclusivamente del color.
+- Compatibilidad con movimiento reducido.
+
+Utiliza HTML semántico cuando corresponda.
+
+---
+
+## 28. Estados y manejo de errores
+
+Todas las funcionalidades deberán contemplar:
+
+- Carga.
+- Éxito.
+- Error.
+- Ausencia de datos.
+- Validaciones.
+- Acceso no autorizado.
+- Sesión expirada.
+- Confirmaciones.
+- Cambios sin guardar.
+- Recursos no encontrados.
+
+Evita botones que no realicen ninguna acción.
+
+Si una funcionalidad depende de una fase posterior, identifícala claramente y evita simular un resultado exitoso inexistente.
+
+---
+
+# BLOQUE V — DESARROLLO POR FASES
+
+## 29. Metodología obligatoria
+
+No implementes todo el sistema simultáneamente.
+
+Trabaja por fases, respetando sus dependencias.
+
+Cada fase deberá dejar una base estable para la siguiente.
+
+Puedes dividir una fase en subfases cuando su alcance sea demasiado amplio.
+
+No sacrifiques calidad para completar más funcionalidades en una sola ejecución.
+
+## FASE 0 — Análisis y planificación
+
+Objetivos:
+
+- Revisar archivos HTML.
+- Revisar documento de requerimientos.
+- Revisar repositorio.
+- Identificar tecnologías.
+- Clasificar interfaces.
+- Identificar inconsistencias.
+- Establecer arquitectura.
+- Definir módulos.
+- Definir dependencias.
+- Identificar riesgos.
+- Preparar el plan de implementación.
+
+Entregables:
+
+- Diagnóstico inicial.
+- Inventario de pantallas.
+- Propuesta de arquitectura.
+- Estructura de carpetas.
+- Mapa de módulos.
+- Plan de desarrollo.
+- Decisiones pendientes.
+
+## FASE 1 — Base técnica y sistema de diseño
+
+Objetivos:
+
+- Configurar el proyecto.
+- Organizar carpetas.
+- Establecer estilos globales.
+- Unificar tipografía.
+- Centralizar colores.
+- Crear componentes reutilizables.
+- Implementar layouts.
+- Crear navegación.
+- Establecer responsive.
+- Configurar manejo de errores.
+- Preparar contratos de datos.
+- Configurar variables de entorno.
+- Crear o corregir .gitignore.
+
+Resultado esperado:
+
+Una base técnica y visual estable, reutilizable y preparada para los módulos posteriores.
+
+## FASE 2 — Portal público
+
+Implementar y mejorar:
+
+- Página principal.
+- Encabezado.
+- Hero dinámico.
+- Servicios.
+- Equipo veterinario mediante scrollytelling.
+- Información institucional.
+- Opiniones.
+- Contacto.
+- Footer.
+- Páginas secundarias.
+- Navegación.
+- Responsive.
+- Optimización de imágenes.
+- SEO básico.
+
+Resultado esperado:
+
+Un portal público completamente navegable, profesional y visualmente consistente.
+
+## FASE 3 — Autenticación y permisos
+
+Implementar:
+
+- Inicio de sesión.
+- Registro.
+- Verificación de correo.
+- Recuperación de contraseña.
+- Gestión de sesiones.
+- Protección de rutas.
+- Roles.
+- Permisos.
+- Redirecciones según el usuario.
+- Estados de autenticación.
+
+Si todavía no existe backend, prepara contratos e interfaces para su integración posterior.
+
+Resultado esperado:
+
+Una base de autenticación funcional según la infraestructura disponible.
+
+## FASE 4 — Portal del propietario
+
+Implementar:
+
+- Inicio del propietario.
+- Perfil.
+- Gestión de mascotas.
+- Registro y edición.
+- Perfil individual.
+- Historial clínico.
+- Vacunación.
+- Recetas.
+- Exámenes.
+- Notificaciones.
+- Historial de pagos.
+
+Preparar los flujos que dependan de citas y consultas.
+
+Resultado esperado:
+
+Un portal del propietario coherente con el diseño público y funcional dentro del alcance de la fase.
+
+## FASE 5 — Sistema de citas
+
+Implementar:
+
+- Catálogo de servicios.
+- Selección de mascota.
+- Selección de veterinario.
+- Disponibilidad.
+- Selección de fecha y horario.
+- Solicitud.
+- Identificador único.
+- Estados.
+- Confirmación.
+- Rechazo.
+- Reprogramación.
+- Cancelación.
+- Notificaciones.
+
+Resultado esperado:
+
+Un flujo completo y consistente de gestión de citas.
+
+## FASE 6 — Panel veterinario y gestión clínica
+
+Implementar:
+
+- Dashboard veterinario.
+- Agenda.
+- Solicitudes.
+- Pacientes.
+- Expedientes.
+- Consultas.
+- Diagnósticos.
+- Vacunación.
+- Recetas.
+- Exámenes.
+- Procedimientos.
+- Solicitudes de medicamentos.
+- Finalización de consulta.
+- Estadísticas personales.
+
+Resultado esperado:
+
+Un flujo clínico funcional conectado con las mascotas y citas registradas.
+
+## FASE 7 — Administración y catálogos operativos
+
+Implementar:
+
+- Gestión de veterinarios.
+- Gestión de personal.
+- Gestión de propietarios.
+- Gestión de mascotas.
+- Horarios.
+- Servicios.
+- Precios.
+- Categorías.
+- Productos.
+- Proveedores.
+- Permisos administrativos.
+
+Resultado esperado:
+
+Una base administrativa que permita gestionar los datos necesarios para las operaciones comerciales y clínicas.
+
+## FASE 8 — Farmacia e inventario
+
+Implementar:
+
+- Existencias.
+- Lotes.
+- Vencimientos.
+- Reposición.
+- Movimientos.
+- Ajustes.
+- Alertas.
+- Solicitudes de medicamentos.
+- Validaciones de disponibilidad.
+
+Resultado esperado:
+
+Un inventario funcional preparado para integrarse con las ventas y el consumo clínico.
+
+## FASE 9 — Caja y ventas
+
+Implementar:
+
+- Apertura de caja.
+- Consultas pendientes de cobro.
+- Búsqueda mediante identificador.
+- Punto de venta.
+- Servicios y procedimientos.
+- Medicamentos.
+- Productos adicionales.
+- Ventas independientes.
+- Métodos de pago.
+- Comprobantes.
+- Actualización de inventario.
+- Historial.
+- Anulaciones.
+- Cierre de caja.
+
+Resultado esperado:
+
+Un flujo comercial conectado correctamente con las consultas, productos e inventario.
+
+## FASE 10 — Administración avanzada y reportes
+
+Implementar:
+
+- Dashboard administrativo.
+- Supervisión de citas.
+- Supervisión de ventas.
+- Supervisión de caja.
+- Rendimiento del personal.
+- Valoraciones.
+- Quejas.
+- Reportes clínicos.
+- Reportes comerciales.
+- Reportes administrativos.
+- Reportes de inventario.
+- Exportaciones cuando correspondan.
+
+Resultado esperado:
+
+Una visión integral de la operación de la clínica.
+
+## FASE 11 — Integración y revisión general
+
+Objetivos:
+
+- Integrar módulos pendientes.
+- Sustituir datos de demostración cuando exista infraestructura real.
+- Verificar contratos.
+- Revisar permisos.
+- Verificar reglas de negocio.
+- Revisar consistencia de datos.
+- Corregir errores.
+- Optimizar rendimiento.
+- Revisar responsive.
+- Revisar accesibilidad.
+- Eliminar código innecesario.
+- Ejecutar pruebas.
+
+Resultado esperado:
+
+Una aplicación integrada, estable y funcional.
+
+## FASE 12 — Preparación para entrega y despliegue
+
+Objetivos:
+
+- Configurar entornos.
+- Revisar seguridad.
+- Preparar compilación.
+- Documentar instalación.
+- Documentar arquitectura.
+- Documentar módulos.
+- Documentar variables de entorno.
+- Preparar datos de demostración.
+- Preparar usuarios de prueba cuando corresponda.
+- Documentar limitaciones.
+- Preparar instrucciones de despliegue.
+
+Resultado esperado:
+
+Un proyecto organizado, documentado y preparado para su presentación académica y evolución futura.
+
+---
+
+# BLOQUE VI — CONTROL DEL DESARROLLO
+
+## 30. Registro permanente del avance
+
+Crea y mantén documentación dentro del repositorio.
+
+Utiliza una estructura similar a:
+
+- README.md
+- AGENTS.md
+- docs/PROJECT_OVERVIEW.md
+- docs/REQUIREMENTS.md
+- docs/ARCHITECTURE.md
+- docs/DESIGN_SYSTEM.md
+- docs/DEVELOPMENT_PLAN.md
+- docs/PROGRESS.md
+- docs/DECISIONS.md
+- docs/TESTING.md
+- docs/KNOWN_ISSUES.md
+
+Adapta estos archivos a las necesidades reales del proyecto.
+
+El archivo AGENTS.md deberá contener las instrucciones permanentes necesarias para que futuras sesiones de Codex mantengan coherencia con la arquitectura, diseño y metodología.
+
+En el registro de progreso indica:
+
+- Fase actual.
+- Fases completadas.
+- Tareas completadas.
+- Tareas pendientes.
+- Dependencias.
+- Problemas encontrados.
+- Decisiones tomadas.
+- Funcionalidades simuladas.
+- Funcionalidades reales.
+- Próximo paso recomendado.
+
+Mantén esta documentación actualizada al finalizar cada fase.
+
+No dependas exclusivamente del historial de conversación para conservar el contexto del proyecto.
+
+---
+
+## 31. Validaciones al finalizar cada fase
+
+Antes de considerar una fase completada:
+
+1. Revisa los cambios realizados.
+2. Verifica que el proyecto compile.
+3. Ejecuta el linter.
+4. Ejecuta la comprobación de tipos.
+5. Ejecuta las pruebas disponibles.
+6. Verifica las rutas modificadas.
+7. Comprueba la navegación.
+8. Revisa los estados de carga y error.
+9. Comprueba las funcionalidades implementadas.
+10. Revisa la adaptación responsive.
+11. Verifica que no se hayan roto funcionalidades anteriores.
+12. Actualiza la documentación.
+
+Si dispones de herramientas de navegador, utiliza pruebas visuales y capturas en diferentes resoluciones para identificar problemas de composición.
+
+No te limites a comprobar que el código compila.
+
+Una interfaz puede compilar correctamente y presentar problemas visuales o funcionales.
+
+Si alguna validación no puede ejecutarse, indícalo expresamente.
+
+No afirmes que una prueba fue superada si no la ejecutaste.
+
+---
+
+## 32. Manejo de cambios existentes
+
+Antes de modificar archivos:
+
+- Revisa el estado del repositorio.
+- Identifica cambios existentes.
+- Conserva modificaciones realizadas por el usuario.
+- Evita sobrescribir trabajo ajeno.
+- No elimines archivos importantes sin comprobar su propósito.
+- No reviertas cambios que no hayas realizado.
+
+No realices operaciones destructivas sobre el repositorio o la base de datos sin autorización.
+
+No publiques, despliegues o envíes cambios a repositorios remotos sin autorización cuando dichas acciones no hayan sido solicitadas.
+
+Mantén los cambios organizados por fase.
+
+---
+
+## 33. Criterio de autonomía
+
+Tienes autorización para resolver directamente decisiones menores relacionadas con:
+
+- Organización de componentes.
+- Correcciones visuales.
+- Espaciados.
+- Responsive.
+- Refactorizaciones.
+- Nombres de archivos.
+- Validaciones.
+- Optimización.
+- Eliminación de código innecesario.
+- Corrección de errores.
+- Mejoras de accesibilidad.
+
+No necesito aprobar cada ajuste menor.
+
+Sin embargo, consulta antes de:
+
+- Cambiar las tecnologías principales.
+- Modificar reglas de negocio importantes.
+- Eliminar funcionalidades requeridas.
+- Cambiar completamente la identidad visual.
+- Introducir servicios externos de pago.
+- Realizar cambios destructivos.
+- Modificar sustancialmente la arquitectura aprobada.
+- Implementar funcionalidades fuera del alcance.
+
+Documenta las decisiones relevantes y su justificación.
+
+---
+
+## 34. Formato de entrega por fase
+
+Al finalizar cada fase, presenta un resumen organizado que incluya:
+
+### Fase completada
+
+Nombre y objetivo de la fase.
+
+### Implementaciones realizadas
+
+Funcionalidades y componentes desarrollados.
+
+### Mejoras visuales
+
+Cambios de diseño, distribución, tipografía, colores y responsive.
+
+### Cambios técnicos
+
+Arquitectura, archivos, dependencias y configuraciones relevantes.
+
+### Validaciones
+
+Resultados reales de compilación, pruebas, lint y revisión visual.
+
+### Limitaciones
+
+Funcionalidades simuladas, dependencias pendientes o problemas no resueltos.
+
+### Estado general
+
+Fases completadas, fase actual y fases pendientes.
+
+### Siguiente paso
+
+Objetivo y dependencias de la próxima fase.
+
+No necesito explicaciones extensas sobre cada línea de código.
+
+Prioriza información útil para comprender el estado real del proyecto.
+
+---
+
+# BLOQUE VII — CRITERIOS GENERALES DE ACEPTACIÓN
+
+## 35. Resultado esperado
+
+Al finalizar el desarrollo, la aplicación deberá cumplir con los siguientes criterios:
+
+### Diseño
+
+- Identidad visual consistente.
+- Tipografía unificada.
+- Jerarquía cromática clara.
+- Contenedores proporcionados.
+- Espaciados equilibrados.
+- Componentes reutilizables.
+- Banners correctamente implementados.
+- Animaciones fluidas.
+- Interfaz profesional.
+- Diseño responsive.
+
+### Funcionalidad
+
+- Navegación completa.
+- Formularios funcionales.
+- Validaciones.
+- Roles.
+- Permisos.
+- Flujos integrados.
+- Datos consistentes.
+- Reglas de negocio.
+- Estados y errores.
+- Persistencia según la infraestructura disponible.
+
+### Calidad técnica
+
+- Código organizado.
+- Arquitectura mantenible.
+- Separación de responsabilidades.
+- Dependencias justificadas.
+- Seguridad.
+- Rendimiento.
+- Documentación.
+- Pruebas.
+- Capacidad de crecimiento.
+
+### Experiencia de usuario
+
+- Interfaces intuitivas.
+- Información correctamente organizada.
+- Acciones fácilmente identificables.
+- Ausencia de elementos innecesarios.
+- Comodidad en diferentes dispositivos.
+- Coherencia entre módulos.
+
+---
+
+# 36. PRIMERA INSTRUCCIÓN DE EJECUCIÓN
+
+Comienza revisando completamente los archivos HTML, el documento de requerimientos y el repositorio disponible.
+
+Ejecuta inicialmente la FASE 0.
+
+Necesito que comprendas tanto el diseño como el funcionamiento del sistema antes de comenzar a modificarlo.
+
+Identifica qué aspectos de las plantillas pueden conservarse y cuáles necesitan mejoras.
+
+Presta especial atención a:
+
+- La tipografía utilizada en la pantalla principal.
+- La coherencia visual entre pantallas.
+- La paleta cromática.
+- La jerarquía de contenedores.
+- La distribución de elementos.
+- El aprovechamiento del espacio.
+- El sistema compartido de banners.
+- La presentación de veterinarios.
+- La adaptación responsive.
+- Las funcionalidades descritas en el documento.
+- Las dependencias entre módulos.
+
+Si el proyecto no presenta bloqueos importantes y la arquitectura existente es adecuada, puedes avanzar con la FASE 1 después de completar y documentar el análisis.
+
+Si existen decisiones fundamentales pendientes, presenta primero las alternativas y espera mi aprobación.
+
+No comiences a implementar todos los módulos simultáneamente.
+
+Una vez completada la base técnica, detente y presenta el estado del proyecto.
+
+Posteriormente continuaremos fase por fase.
+
+Recuerda que tienes autorización para mejorar los diseños proporcionados cuando encuentres problemas de organización, proporciones, espaciados, jerarquía, responsive o experiencia de usuario.
+
+No quiero una copia literal del HTML ni una aplicación genérica.
+
+Quiero una aplicación sólida, profesional, organizada, funcional, escalable y visualmente consistente, construida específicamente para Clínica y Farmacia Veterinaria El Flaco.

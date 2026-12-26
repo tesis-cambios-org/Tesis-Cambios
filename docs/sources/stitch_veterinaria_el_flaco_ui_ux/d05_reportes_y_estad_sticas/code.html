@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes y estadísticas — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- BARRA LATERAL ADMINISTRATIVA -->
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-charcoal text-on-charcoal min-h-[1024px] shrink-0 justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-20 px-xl flex items-center border-b border-on-charcoal/15">
+          <a href="#dashboard-admin" class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal tracking-tight flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Panel Administrativo
+            </span>
+          </a>
+        </div>
+
+        <nav aria-label="Navegación administrativa" class="px-md py-xl flex flex-col gap-xs">
+          <a href="#dashboard-admin" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Inicio administrativo</span>
+          </a>
+          <a href="#usuarios-personal" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Usuarios y personal</span>
+          </a>
+          <a href="#servicios-precios" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="stethoscope" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Servicios y precios</span>
+          </a>
+          <a href="#farmacia-inventario" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Farmacia e inventario</span>
+          </a>
+          <a href="#reportes" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label bg-primary text-on-primary">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Reportes y estadísticas</span>
+          </a>
+          <a href="#configuracion" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-md rounded-sm font-label text-nav-label text-on-charcoal/85 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Configuración</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-on-charcoal/15 flex flex-col gap-md">
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-10 h-10 rounded-sm bg-on-charcoal/15 flex items-center justify-center shrink-0 font-label text-nav-label text-on-charcoal">RC</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal">Lic. Roberto Chavarría</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/75">Administración</span>
+          </div>
+        </div>
+        <a href="#iniciar-sesion" data-design-text-token="nav-label" class="flex items-center gap-md px-md py-sm rounded-sm font-label text-nav-label text-on-charcoal/80 hover:bg-on-charcoal/10 hover:text-on-charcoal">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- BARRA SUPERIOR -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline h-20 px-lg md:px-2xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú administrativo" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface">Reportes y estadísticas</h1>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Consolidado financiero y clínico · Diciembre 2026</span>
+          </div>
+        </div>
+
+        <select aria-label="Período del reporte" class="bg-surface border border-outline rounded-sm px-md py-sm font-label text-nav-label text-on-surface focus:border-primary focus:ring-primary">
+          <option>Diciembre 2026</option>
+          <option>Últimos 30 días</option>
+          <option>Último trimestre</option>
+        </select>
+      </header>
+
+      <!-- MENÚ MÓVIL -->
+      <div id="mobile-menu" hidden class="lg:hidden bg-charcoal text-on-charcoal px-lg py-xl border-b border-on-charcoal/15">
+        <nav aria-label="Navegación móvil administrativa" class="flex flex-col gap-sm">
+          <a href="#dashboard-admin" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Inicio administrativo</a>
+          <a href="#usuarios-personal" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Usuarios y personal</a>
+          <a href="#servicios-precios" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Servicios y precios</a>
+          <a href="#farmacia-inventario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Farmacia e inventario</a>
+          <a href="#reportes" data-design-text-token="nav-label" class="font-label text-nav-label text-on-primary bg-primary px-md py-sm rounded-sm">Reportes y estadísticas</a>
+          <a href="#configuracion" data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal/85 px-md py-sm">Configuración</a>
+        </nav>
+      </div>
+
+      <main class="flex-1 p-lg md:p-2xl flex flex-col gap-2xl max-w-[1320px] w-full mx-auto">
+
+        <!-- MÉTRICAS PRINCIPALES -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-sm h-full">
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Ingresos totales</span>
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tabular-nums">C$ 184,250.00</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-success">+8.4% vs. mes anterior</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-sm h-full">
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Ventas en farmacia</span>
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tabular-nums">C$ 76,800.00</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">41.7% del ingreso total</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-sm h-full">
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Consultas clínicas</span>
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tabular-nums">142</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary">Promedio 6.4 por día</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-sm h-full">
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Asistencia a citas</span>
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tabular-nums">92%</span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-info">8% cancelaciones anticipadas</span>
+          </article>
+        </section>
+
+        <!-- DISTRIBUCIÓN POR CATEGORÍA Y ESPECIE -->
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-2xl">
+
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col gap-lg">
+            <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface border-b border-outline pb-md">Ingresos por área</h2>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Consultas y preventivo</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">C$ 77,385.00 (42%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-primary w-[42%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Farmacia y despacho</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">C$ 76,800.00 (41%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-charcoal w-[41%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Cirugía y laboratorio</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">C$ 30,065.00 (17%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-info w-[17%]"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-xl flex flex-col gap-lg">
+            <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface border-b border-outline pb-md">Atenciones por especie</h2>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Perros</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">91 consultas (64%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-primary w-[64%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Gatos</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">40 consultas (28%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-charcoal w-[28%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex justify-between">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Conejos y otras especies</span>
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">11 consultas (8%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-secondary rounded-sm overflow-hidden">
+                  <div class="h-full bg-success w-[8%]"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- DESEMPEÑO POR MÉDICO -->
+        <section class="bg-surface border border-outline rounded-md p-xl flex flex-col gap-lg">
+          <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface border-b border-outline pb-md">Actividad por médico veterinario</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline">
+                  <th data-design-text-token="micro" class="py-sm pr-md font-micro text-micro text-on-surface-secondary">Médico</th>
+                  <th data-design-text-token="micro" class="py-sm pr-md font-micro text-micro text-on-surface-secondary">Consultas</th>
+                  <th data-design-text-token="micro" class="py-sm pr-md font-micro text-micro text-on-surface-secondary">Recetas emitidas</th>
+                  <th data-design-text-token="micro" class="py-sm font-micro text-micro text-on-surface-secondary text-right">Valoración</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td data-design-text-token="nav-label" class="py-md pr-md font-label text-nav-label text-on-surface">Dr. Javier Estrada</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">48</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">39</td>
+                  <td data-design-text-token="nav-label" class="py-md font-label text-nav-label text-on-surface text-right tabular-nums">4.9 / 5.0</td>
+                </tr>
+                <tr>
+                  <td data-design-text-token="nav-label" class="py-md pr-md font-label text-nav-label text-on-surface">Dra. Sofía Morales</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">41</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">26</td>
+                  <td data-design-text-token="nav-label" class="py-md font-label text-nav-label text-on-surface text-right tabular-nums">5.0 / 5.0</td>
+                </tr>
+                <tr>
+                  <td data-design-text-token="nav-label" class="py-md pr-md font-label text-nav-label text-on-surface">Dr. Roberto Zelaya</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">31</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">22</td>
+                  <td data-design-text-token="nav-label" class="py-md font-label text-nav-label text-on-surface text-right tabular-nums">4.8 / 5.0</td>
+                </tr>
+                <tr>
+                  <td data-design-text-token="nav-label" class="py-md pr-md font-label text-nav-label text-on-surface">Dra. Camila Duarte</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">22</td>
+                  <td data-design-text-token="caption" class="py-md pr-md font-caption text-caption text-on-surface tabular-nums">14</td>
+                  <td data-design-text-token="nav-label" class="py-md font-label text-nav-label text-on-surface text-right tabular-nums">4.9 / 5.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

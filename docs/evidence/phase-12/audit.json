@@ -1,0 +1,5 @@
+{
+  "references": { "unchanged": 40, "total": 40 },
+  "bundle": { "files": 47, "containsSecrets": false },
+  "documentation": { "files": 39, "links": 249, "missing": [] }
+}

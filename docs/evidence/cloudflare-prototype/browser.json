@@ -1,0 +1,92 @@
+{
+  "completedAt": "2026-12-15T16:27:44.204Z",
+  "browser": "158.0.8127.109",
+  "browserPlugin": "not available; existing Playwright/Chrome",
+  "localLogins": 4,
+  "publicPageWidthCombinations": 35,
+  "checks": [
+    {
+      "location": "isolated local demo",
+      "email": "carlos@elflaco.ni",
+      "route": "/propietario",
+      "session": 200,
+      "role": "owner"
+    },
+    {
+      "location": "isolated local demo",
+      "email": "elena@elflaco.ni",
+      "route": "/veterinario",
+      "session": 200,
+      "role": "veterinarian"
+    },
+    {
+      "location": "isolated local demo",
+      "email": "maria@elflaco.ni",
+      "route": "/administracion",
+      "session": 200,
+      "role": "administrator"
+    },
+    {
+      "location": "isolated local demo",
+      "email": "caja@elflaco.ni",
+      "route": "/caja",
+      "session": 200,
+      "role": "cashier"
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 1920,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 1440,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 1280,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 1024,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 768,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 390,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "location": "https://el-flaco-prototipo.motopro-restaurado.workers.dev",
+      "width": 360,
+      "pages": 5,
+      "meaningfulContent": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "publicLogin": "explicit unavailability without simulated session",
+      "keyboardSubmit": true,
+      "apiStatus": 503
+    }
+  ],
+  "runtimeErrors": []
+}

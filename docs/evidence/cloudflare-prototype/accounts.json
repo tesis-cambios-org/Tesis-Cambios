@@ -1,0 +1,26 @@
+{
+  "completedAt": "2026-12-15T16:15:21.968Z",
+  "database": "el_flaco_demo",
+  "accounts": [
+    {
+      "email": "maria@elflaco.ni",
+      "role": "administrator"
+    },
+    {
+      "email": "carlos@elflaco.ni",
+      "role": "owner"
+    },
+    {
+      "email": "elena@elflaco.ni",
+      "role": "veterinarian"
+    },
+    {
+      "email": "caja@elflaco.ni",
+      "role": "cashier"
+    }
+  ],
+  "loginChecks": 4,
+  "accessChecks": 16,
+  "mailTransport": "local files only",
+  "ordinaryPasswordMinimumUnchanged": 15
+}

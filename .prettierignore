@@ -1,0 +1,8 @@
+node_modules
+dist
+docs/sources
+docs/REFERENCE_AUDIT.json
+package-lock.json
+.npm-cache
+test-results
+playwright-report

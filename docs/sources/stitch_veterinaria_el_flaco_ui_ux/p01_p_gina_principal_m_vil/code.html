@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Flaco — Clínica y Farmacia Veterinaria</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .hero-scrim {
+      background: linear-gradient(90deg, rgba(37, 47, 54, 0.90) 0%, rgba(37, 47, 54, 0.72) 55%, rgba(37, 47, 54, 0.24) 100%);
+    }
+    @media (max-width: 767px) {
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(37, 47, 54, 0.35) 0%, rgba(37, 47, 54, 0.86) 68%, rgba(37, 47, 54, 0.92) 100%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe-fade { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- ENCABEZADO COMPARTIDO -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-xl">
+        <!-- Identidad tipográfica de El Flaco -->
+        <a href="#inicio" class="flex flex-col leading-none group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <!-- Navegación principal escritorio -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-2xl">
+          <a href="#inicio" data-design-text-token="nav-label" class="font-label text-nav-label text-primary border-b-2 border-brand-orange py-xs">Inicio</a>
+          <a href="#servicios" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Servicios</a>
+          <a href="#equipo" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Nuestro equipo</a>
+          <a href="#nosotros" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Nosotros</a>
+          <a href="#contacto" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Contacto</a>
+        </nav>
+
+        <!-- Acciones globales -->
+        <div class="hidden lg:flex items-center gap-lg">
+          <a href="#iniciar-sesion" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center text-charcoal font-label text-button-label px-md py-sm rounded-sm hover:bg-primary-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span data-design-text-token="button-label">Iniciar sesión</span>
+          </a>
+          <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span data-design-text-token="button-label">Agendar cita</span>
+          </a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Menú móvil desplegable -->
+      <div id="mobile-menu" hidden class="lg:hidden bg-surface border-t border-outline px-lg py-xl">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-md">
+          <a href="#inicio" data-design-text-token="nav-label" class="font-label text-nav-label text-primary py-sm border-b border-outline">Inicio</a>
+          <a href="#servicios" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Servicios</a>
+          <a href="#equipo" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Nuestro equipo</a>
+          <a href="#nosotros" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Nosotros</a>
+          <a href="#contacto" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Contacto</a>
+          <div class="flex flex-col gap-sm pt-md">
+            <a href="#agendar-cita" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm">
+              <span data-design-text-token="button-label">Agendar cita</span>
+            </a>
+            <a href="#iniciar-sesion" class="inline-flex items-center justify-center bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm">
+              <span data-design-text-token="button-label">Iniciar sesión</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio" class="flex-1">
+
+      <!-- 1. HERO DINÁMICO DE ANCHO COMPLETO (Nivel 1 — Sin redondeado) -->
+      <section aria-label="Presentación principal" class="relative w-full min-h-[500px] md:min-h-[560px] lg:h-[600px] bg-charcoal overflow-hidden rounded-none">
+        <!-- Capas fotográficas con crossfade -->
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAahnjYUsWwMrLi3A3lLwzvTaSIH_uSFjfHt9W5Y27jeZ73fPSLV8U6uBSy-CgyTkW6N_xfUYu1nlV1SyldpfWA6YaFsFDOrqKMXNDgaanH5m-BgGAzoDvz6hWyHWKnS6TQHFbjdaLSPO4kfWawmclusLE2BCVTw9nOzM2bwIDybhnEir5rp0Vq2PueGbVPy1utBmjMU-pIQevGtKAJXwlF5fhrn_aAPMoDq6Pu8m0Y7i8LAbgQ" alt="Perro dorado recibiendo revisión clínica amable en El Flaco" data-hero-img="0" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-banner-fade ease-banner-fade">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUDECZqz6j3NgJDpiwmYOeiNTbVk6Nkm5iEcd2-LCOleBKCQczhbe5rx6-93U2_3t7Bt8u2t8qDJsA3af3uso-dW7jSzSqZjznQBiBmtap9ZAuHwJuiFet1qKcGscp9Mgx2zbQmGfuw2DMaF-pdG7v0gWfpoxg-Zf_aFWKA2TmKK-TmiSDdpHNViPa6V6baZf4bJyi_ab0Jdmel-x4x3X1HHeeD3QXuBbI-QUtIOM94TFY-9nh" alt="Gato atigrado descansando cómodamente sobre mesa de consulta veterinaria" data-hero-img="1" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-banner-fade ease-banner-fade">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD62vVTwdqjCM35F-EIkh3Chu5d5qtb2_UefBdwRvcoTzNAzmCJTWVRAcmi-dc310bRErae498MHjKmUL4cREYLn1pqRhPc8iQvX4C8a7RNOX23LDkpv0OagH4Zl8yioxV3RuGN-YE7kG8Po4om2Luh_mHk3qFmnI0x_3sangXuw73IhVfG4f84XOondm49wMuf_LRqud0hvgKOVsLtfyNzClSz0ix0dD7seTNbfPVuATuyASyC" alt="Conejo atendido con cuidado en consulta preventiva" data-hero-img="2" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-banner-fade ease-banner-fade">
+          <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+        </div>
+
+        <!-- Contenido alineado a la retícula de 12 columnas -->
+        <div class="relative z-10 max-w-[1320px] mx-auto px-lg md:px-2xl h-full min-h-[500px] md:min-h-[560px] lg:min-h-[600px] flex flex-col justify-end md:justify-center py-3xl">
+          <div class="max-w-2xl flex flex-col gap-xl">
+            <div class="relative min-h-[168px] md:min-h-[196px] flex flex-col justify-end md:justify-center">
+              <div data-hero-copy="0" class="motion-safe-fade transition-opacity duration-banner-fade ease-banner-fade opacity-100">
+                <h1 data-design-text-token="hero-display" class="font-display text-hero-display-mobile md:text-hero-display text-on-charcoal text-balance mb-md">
+                  Cada vida merece el mejor cuidado.
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-charcoal max-w-prose text-pretty">
+                  Atención veterinaria profesional para el bienestar de tus mascotas.
+                </p>
+              </div>
+              <div data-hero-copy="1" hidden class="motion-safe-fade transition-opacity duration-banner-fade ease-banner-fade opacity-0">
+                <h1 data-design-text-token="hero-display" class="font-display text-hero-display-mobile md:text-hero-display text-on-charcoal text-balance mb-md">
+                  Cuidar hoy es proteger su mañana.
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-charcoal max-w-prose text-pretty">
+                  Acompañamos la salud de tu mascota en cada etapa de su vida.
+                </p>
+              </div>
+              <div data-hero-copy="2" hidden class="motion-safe-fade transition-opacity duration-banner-fade ease-banner-fade opacity-0">
+                <h1 data-design-text-token="hero-display" class="font-display text-hero-display-mobile md:text-hero-display text-on-charcoal text-balance mb-md">
+                  Bienestar en cada etapa de su vida.
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-charcoal max-w-prose text-pretty">
+                  Conoce nuestros servicios y encuentra la atención adecuada para tu mascota.
+                </p>
+              </div>
+            </div>
+
+            <!-- Acciones del Hero -->
+            <div class="flex flex-wrap items-center gap-md">
+              <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-brand-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-charcoal transition-colors duration-state-change">
+                <span data-design-text-token="button-label">Agendar una cita</span>
+              </a>
+              <a href="#servicios" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-charcoal transition-colors duration-state-change">
+                <span data-design-text-token="button-label">Conocer nuestros servicios</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Controles discretos del banner dinámico -->
+          <div class="mt-2xl md:mt-0 md:absolute md:bottom-xl md:right-2xl flex items-center gap-md">
+            <div class="flex items-center gap-sm" role="tablist" aria-label="Estados de presentación">
+              <button type="button" role="tab" aria-selected="true" aria-label="Estado 1" data-hero-dot="0" class="w-8 h-1.5 bg-brand-orange rounded-full transition-colors duration-state-change"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Estado 2" data-hero-dot="1" class="w-4 h-1.5 bg-on-charcoal/50 hover:bg-on-charcoal rounded-full transition-colors duration-state-change"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Estado 3" data-hero-dot="2" class="w-4 h-1.5 bg-on-charcoal/50 hover:bg-on-charcoal rounded-full transition-colors duration-state-change"></button>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button id="hero-prev" type="button" aria-label="Imagen anterior" class="inline-flex items-center justify-center w-8 h-8 bg-charcoal/70 text-on-charcoal border border-on-charcoal/30 rounded-sm hover:bg-charcoal">
+                <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button id="hero-pause" type="button" aria-label="Pausar rotación automática" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 bg-charcoal/70 text-on-charcoal border border-on-charcoal/30 rounded-sm hover:bg-charcoal">
+                <i data-lucide="pause" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button id="hero-next" type="button" aria-label="Siguiente imagen" class="inline-flex items-center justify-center w-8 h-8 bg-charcoal/70 text-on-charcoal border border-on-charcoal/30 rounded-sm hover:bg-charcoal">
+                <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SERVICIOS (Composición editorial equilibrada — Nivel 2) -->
+      <section id="servicios" class="py-section-sm md:py-section-md bg-surface-base">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-4xl items-start">
+          <!-- Columna introductoria + fotografía integrada -->
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <div>
+              <h2 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface text-balance mb-md">
+                Nuestros servicios
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                Atención clínica estructurada, diagnóstico oportuno y farmacia veterinaria integrada para acompañar la salud de tu mascota en Chinandega.
+              </p>
+            </div>
+            <div class="overflow-hidden rounded-md border border-outline bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAE_DjGxSxEHb7hh5nfGM0EWx1lFv7wOubkbgMbH-04XkH-1Pr4Blq7NiJCtfT4wK0skfczVik4LwhwIIY_09sIBXA9O-KgmClk5pIPCvxlX0kVJ8442ItP6OTkxUl5LODIRe7dFKIHGuIaJy77AR0c0MArsK7Xu2vyqrvH56Kt713iUcNoL8i5ueljL_yaw6HVXqLZA2ZkNIZEPo6G7nR5gbLmAhCt7WpLsKSe041ENcb4W4_JsqpGRCxKw" alt="Veterinario realizando revisión preventiva a una cobaya en consulta" class="w-full aspect-[4/3] object-cover">
+            </div>
+            <div>
+              <a href="#agendar-cita" class="inline-flex items-center gap-sm bg-surface border border-outline text-primary font-label text-button-label px-lg py-sm rounded-sm hover:bg-primary-soft transition-colors duration-state-change">
+                <span data-design-text-token="button-label">Solicitar evaluación clínica</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Listado editorial con divisores discretos (sin 6 tarjetas idénticas) -->
+          <div class="lg:col-span-7 bg-surface border border-outline rounded-md px-xl md:px-2xl divide-y divide-outline">
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="stethoscope" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Consulta general</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Evaluación clínica completa, revisión de signos vitales y orientación médica según especie y edad.</p>
+                </div>
+              </div>
+              <a href="#detalle-consulta" aria-label="Ver detalle de Consulta general" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="syringe" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Vacunación</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Esquemas de inmunización con control de fechas, lotes registrados y tarjeta digital.</p>
+                </div>
+              </div>
+              <a href="#detalle-vacunacion" aria-label="Ver detalle de Vacunación" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="shield-check" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Desparasitación</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Control periódico interno y externo ajustado al peso y entorno de cada animal.</p>
+                </div>
+              </div>
+              <a href="#detalle-desparasitacion" aria-label="Ver detalle de Desparasitación" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="microscope" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Diagnóstico y exámenes</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Análisis clínicos y pruebas complementarias con resultados disponibles en el portal.</p>
+                </div>
+              </div>
+              <a href="#detalle-diagnostico" aria-label="Ver detalle de Diagnóstico y exámenes" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="heart-pulse" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Atención preventiva</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Seguimiento nutricional, control de peso y chequeos regulares para una vida saludable.</p>
+                </div>
+              </div>
+              <a href="#detalle-preventiva" aria-label="Ver detalle de Atención preventiva" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="py-xl flex items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg">
+                <i data-lucide="scan-line" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+                <div>
+                  <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-xs">Cuidado dermatológico</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Valoración de piel, pelaje y oídos con tratamientos indicados desde nuestra farmacia.</p>
+                </div>
+              </div>
+              <a href="#detalle-dermatologico" aria-label="Ver detalle de Cuidado dermatológico" class="inline-flex items-center gap-xs text-primary font-label text-button-label shrink-0 hover:text-charcoal py-xs">
+                <span data-design-text-token="button-label">Detalle</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EQUIPO VETERINARIO — SCROLL-DRIVEN SCROLLYTELLING -->
+      <section id="equipo" aria-label="Equipo veterinario" class="bg-surface border-y border-outline">
+        <!-- Encabezado de sección -->
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl pt-section-sm pb-xl flex flex-wrap items-end justify-between gap-lg border-b border-outline">
+          <div>
+            <h2 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface text-balance mb-sm">
+              Nuestro equipo médico
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Profesionales dedicados a la atención clínica diaria (perfiles de demostración).
+            </p>
+          </div>
+          <!-- Indicador de progreso discreto 01 / 04 y selector manual -->
+          <div class="flex items-center gap-md">
+            <span id="vet-counter" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface tabular-nums">01 / 04</span>
+            <div class="flex items-center gap-xs" role="tablist" aria-label="Seleccionar médico veterinario">
+              <button type="button" role="tab" aria-selected="true" data-vet-tab="0" class="px-sm py-xs rounded-sm font-label text-caption bg-primary text-on-primary transition-colors duration-state-change">01</button>
+              <button type="button" role="tab" aria-selected="false" data-vet-tab="1" class="px-sm py-xs rounded-sm font-label text-caption bg-surface-secondary text-on-surface hover:bg-primary-soft transition-colors duration-state-change">02</button>
+              <button type="button" role="tab" aria-selected="false" data-vet-tab="2" class="px-sm py-xs rounded-sm font-label text-caption bg-surface-secondary text-on-surface hover:bg-primary-soft transition-colors duration-state-change">03</button>
+              <button type="button" role="tab" aria-selected="false" data-vet-tab="3" class="px-sm py-xs rounded-sm font-label text-caption bg-surface-secondary text-on-surface hover:bg-primary-soft transition-colors duration-state-change">04</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presentación 55% retrato / 45% información con selector y transición -->
+        <div id="vet-scroll-track" class="relative">
+          <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-2xl lg:py-3xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-4xl items-center">
+              <!-- 55% Retrato profesional (~7 de 12 cols) -->
+              <div class="lg:col-span-7 relative aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-md bg-surface-secondary border border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5EMUZsNeE6h8H-XO5-41JglGfDv2kqA2GOg14dM6m_C9Rmc-4EfQ_FpV0ZH5uYDKdD1vNhvSXl4cKW8tMWp8YQeJqEUctWhrJXhvAl7-hdfhBFAqWkBfwtn3OE1fKkm5pcYdvVOyZXHR6DrclXq9OY2uIm6vYb7APbT4QWWfnkoP5Y4DmIW3GsMewVqz88ggypE73W-Siidip73f3D3c0BvtYPtWJ9nU-xcrysQ" alt="Dr. Javier Estrada — Medicina General y Preventiva" data-vet-img="0" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-top opacity-100 transition-opacity duration-scroll-reveal ease-scroll-reveal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9jZeZLGdk8RHpTrrokD-_BgGcAif6o-7kRBMrZDL5B3FvEg7UHxnR8qTaBBxnpddLKbuwonUYOvzTv3KPyuUCAoQptvsQ8qXx-kMndvACIhK24DUuf_j1THThlqioCmtH1VGt5nXjCbggIGrHqGI7ftP6DmvvOYlPWrEPDxz7LOx1-5TOFEyh33r9HjBY03CKAdKWboiBNzGsSuVb-GsmvAWfI2NYDtLWEVUPc1A" alt="Dra. Sofía Morales — Diagnóstico Clínico y Laboratorio" data-vet-img="1" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-opacity duration-scroll-reveal ease-scroll-reveal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVjtQY2p-OT8LFEDp-IUA-WDPE4fwbTTb-Dz8tY6IuesZqlZrMSnUCKJvgu29WXOBtf8IaML5rMwoNSjFN-R8kZBe7_DlnVH48GQf9qY3pk5HUac455P3mmZOttGU7FHZ6m2cvEcAncrwNUga3RrARQwuc_vcyMgGgVvJoq6WAKI37h8NVV0B7mfjNJSyhOuptUf7wtNpSrU0B_uYRxXTthyiPRN4WFW8VBvxJ_uE" alt="Dr. Roberto Zelaya — Cirugía y Manejo Clínico" data-vet-img="2" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-opacity duration-scroll-reveal ease-scroll-reveal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WWzD1C-x5NBVFOsRpnUjNP4eOsFjnKYzjw7iDCBohfMPlvii9W_HKtG1x_anR07n15ZI51VdQvPxQ8eoXD1wQgJ4yI7vKtNvHQbI6lT-b6S47DdBHHIxHCT6FykDvz5EkJCqKTQAtuuI8uj649bQXXBvoUIhLF85gbqi7II_rz20AG3O_yi1LNCymmPrhAa-eTBzSQ-jUSk9ASflx9uaW1RNmOnjVzHyNfX_OpE" alt="Dra. Camila Duarte — Dermatología y Pequeñas Especies" data-vet-img="3" class="motion-safe-fade absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-opacity duration-scroll-reveal ease-scroll-reveal">
+              </div>
+
+              <!-- 45% Información sincronizada (~5 de 12 cols) -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-2xl">
+                <!-- Barra de progreso horizontal discreta -->
+                <div class="w-full h-1 bg-surface-secondary rounded-full overflow-hidden">
+                  <div id="vet-progress-bar" class="h-full bg-brand-orange transition-all duration-scroll-reveal" style="width: 25%;"></div>
+                </div>
+
+                <!-- Paneles de información por veterinario -->
+                <div data-vet-panel="0" class="flex flex-col gap-lg">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-primary mb-xs">Medicina General y Preventiva</p>
+                    <h3 data-design-text-token="page-title" class="font-title text-page-title-mobile md:text-section-title text-on-surface">Dr. Javier Estrada</h3>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                    Enfocado en medicina preventiva, control de vacunación y acompañamiento cercano para perros, gatos y animales de compañía en todas sus etapas.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-md pt-md">
+                    <a href="#agendar-cita" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Agendar cita</span>
+                    </a>
+                    <a href="#perfil-javier" class="inline-flex items-center gap-xs text-on-surface border border-outline bg-surface font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Ver perfil</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div data-vet-panel="1" hidden class="flex flex-col gap-lg">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-primary mb-xs">Diagnóstico Clínico y Laboratorio</p>
+                    <h3 data-design-text-token="page-title" class="font-title text-page-title-mobile md:text-section-title text-on-surface">Dra. Sofía Morales</h3>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                    Responsable de la interpretación de exámenes clínicos y seguimiento diagnóstico preciso para definir tratamientos claros y oportunos.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-md pt-md">
+                    <a href="#agendar-cita" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Agendar cita</span>
+                    </a>
+                    <a href="#perfil-sofia" class="inline-flex items-center gap-xs text-on-surface border border-outline bg-surface font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Ver perfil</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div data-vet-panel="2" hidden class="flex flex-col gap-lg">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-primary mb-xs">Procedimientos y Manejo Clínico</p>
+                    <h3 data-design-text-token="page-title" class="font-title text-page-title-mobile md:text-section-title text-on-surface">Dr. Roberto Zelaya</h3>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                    Encargado de procedimientos ambulatorios, esterilizaciones programadas y control postoperatorio con protocolos de bienestar animal.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-md pt-md">
+                    <a href="#agendar-cita" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Agendar cita</span>
+                    </a>
+                    <a href="#perfil-roberto" class="inline-flex items-center gap-xs text-on-surface border border-outline bg-surface font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Ver perfil</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div data-vet-panel="3" hidden class="flex flex-col gap-lg">
+                  <div>
+                    <p data-design-text-token="nav-label" class="font-label text-nav-label text-primary mb-xs">Dermatología y Cuidado Preventivo</p>
+                    <h3 data-design-text-token="page-title" class="font-title text-page-title-mobile md:text-section-title text-on-surface">Dra. Camila Duarte</h3>
+                  </div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                    Dedicada al abordaje dermatológico, control antiparasitario y orientación práctica para el cuidado diario en casa.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-md pt-md">
+                    <a href="#agendar-cita" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Agendar cita</span>
+                    </a>
+                    <a href="#perfil-camila" class="inline-flex items-center gap-xs text-on-surface border border-outline bg-surface font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary transition-colors duration-state-change">
+                      <span data-design-text-token="button-label">Ver perfil</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INFORMACIÓN INSTITUCIONAL («Conoce El Flaco» — Dos columnas) -->
+      <section id="nosotros" class="py-section-sm md:py-section-md bg-surface-base">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-4xl items-center">
+          <div class="lg:col-span-6 overflow-hidden rounded-md border border-outline bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD09EgUOFJudUKuMZUnCK0F89tDiTYPXjyvYGLggNcyfRHYn7kbwIAv7xCNLVZ3fPW6pdFs9uaBzyMtUIih8ksTemXGvgMhU-1J6Nt-ho9mpq3TZe1Z3HaM6_nwoRXzoXnAqYDCjMEncs6Z6GAhtcwhX7G5JWPnKH88OkdVlW9TS4PtsCj-eOwDlhOCNM-vOda-3PBCglHl8PJy7Y2mD08UuCvNzo35AeJPhwQWEZdaS716FEP51gVtEg" alt="Área de recepción y farmacia de Clínica y Farmacia Veterinaria El Flaco" class="w-full aspect-[4/3] object-cover">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-xl">
+            <div>
+              <h2 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface text-balance mb-md">
+                Conoce El Flaco
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary text-pretty">
+                En Clínica y Farmacia Veterinaria El Flaco trabajamos en Chinandega con un enfoque claro: brindar atención médica responsable, transparente y humana para cada animal de compañía y su familia.
+              </p>
+            </div>
+
+            <div class="border-t border-outline pt-xl grid grid-cols-1 md:grid-cols-2 gap-xl">
+              <div>
+                <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-sm">Misión</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+                  Ofrecer atención veterinaria integral y acceso ordenado a farmacia clínica, respaldados por expedientes claros y trato cercano.
+                </p>
+              </div>
+              <div>
+                <h3 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface mb-sm">Visión</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+                  Consolidarnos en Chinandega como una clínica referente por su organización, ética profesional y cuidado continuo del bienestar animal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. OPINIONES (Discretas, Nivel 3, identificadas como demostración) -->
+      <section aria-label="Opiniones de propietarios" class="py-section-sm bg-surface-secondary border-t border-outline">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl">
+          <div class="flex flex-wrap items-baseline justify-between gap-md mb-2xl">
+            <h2 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface">
+              Opiniones de propietarios
+            </h2>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">
+              Testimonios de demostración
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-brand-orange" aria-label="Valoración 5 de 5">
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+                  «Nos explicaron cada paso del tratamiento y pudimos revisar la receta y vacunas sin perder ningún papel.»
+                </p>
+              </div>
+              <footer class="pt-md border-t border-outline">
+                <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">María José Centeno</p>
+                <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Propietaria de Canela (Perro)</p>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-brand-orange" aria-label="Valoración 5 de 5">
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+                  «El horario de citas se respeta con puntualidad y la atención hacia nuestro gato fue muy tranquila.»
+                </p>
+              </div>
+              <footer class="pt-md border-t border-outline">
+                <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Luis Fernando Salgado</p>
+                <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Propietario de Michi (Gato)</p>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-xl flex flex-col justify-between gap-lg h-full">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-brand-orange" aria-label="Valoración 5 de 5">
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+                  «Contar con la farmacia en el mismo lugar y un trato tan ordenado transmite mucha confianza.»
+                </p>
+              </div>
+              <footer class="pt-md border-t border-outline">
+                <p data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Andrea Carolina Ruiz</p>
+                <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Propietaria de Copo (Conejo)</p>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACTO (Compacto y profesional — exclusivamente dirección, Chinandega, teléfono y correo) -->
+      <section id="contacto" class="py-section-sm bg-surface border-t border-outline">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <div class="lg:col-span-4">
+            <h2 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface mb-sm">
+              Contacto
+            </h2>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">
+              Datos de contacto provisionales de demostración.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-xl pt-xs">
+            <div class="flex items-start gap-md">
+              <i data-lucide="map-pin" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+              <div>
+                <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface mb-xs">Dirección</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                  Dirección de clínica (demostración)<br>Chinandega, Nicaragua
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-md">
+              <i data-lucide="phone" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+              <div>
+                <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface mb-xs">Teléfono</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary tabular-nums">
+                  +505 2341-0000
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-md">
+              <i data-lucide="mail" class="w-5 h-5 text-brand-orange shrink-0 mt-xs" aria-hidden="true"></i>
+              <div>
+                <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface mb-xs">Correo electrónico</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                  info@elflaco.demo.ni
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. FOOTER COMPARTIDO (Nivel 1 — Azul carbón) -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-3xl grid grid-cols-1 md:grid-cols-12 gap-2xl border-b border-on-charcoal/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Clínica y Farmacia Veterinaria
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal/80 max-w-sm">
+            Atención veterinaria y farmacia clínica en Chinandega, Nicaragua.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Navegación</h3>
+          <div class="grid grid-cols-2 gap-sm">
+            <a href="#inicio" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Inicio</a>
+            <a href="#servicios" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Servicios</a>
+            <a href="#equipo" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nuestro equipo</a>
+            <a href="#nosotros" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nosotros</a>
+            <a href="#contacto" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Contacto</a>
+            <a href="#agendar-cita" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Agendar cita</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Contacto</h3>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">Chinandega, Nicaragua</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 tabular-nums">+505 2341-0000</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">info@elflaco.demo.ni</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75">
+          © 2026 Clínica y Farmacia Veterinaria El Flaco. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-xl">
+          <a href="#privacidad" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Política de privacidad</a>
+          <a href="#terminos" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      // 1. Menú móvil
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      // 2. Hero dinámico de 3 estados (crossfade cada 7s + pausa + controles manuales)
+      const heroImgs = document.querySelectorAll('[data-hero-img]');
+      const heroCopies = document.querySelectorAll('[data-hero-copy]');
+      const heroDots = document.querySelectorAll('[data-hero-dot]');
+      const prevBtn = document.getElementById('hero-prev');
+      const nextBtn = document.getElementById('hero-next');
+      const pauseBtn = document.getElementById('hero-pause');
+
+      let heroIndex = 0;
+      let heroPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let heroTimer = null;
+
+      function setHeroSlide(index) {
+        heroIndex = (index + heroImgs.length) % heroImgs.length;
+        heroImgs.forEach((img, i) => {
+          img.classList.toggle('opacity-100', i === heroIndex);
+          img.classList.toggle('opacity-0', i !== heroIndex);
+        });
+        heroCopies.forEach((copy, i) => {
+          copy.hidden = i !== heroIndex;
+          copy.classList.toggle('opacity-100', i === heroIndex);
+          copy.classList.toggle('opacity-0', i !== heroIndex);
+        });
+        heroDots.forEach((dot, i) => {
+          const active = i === heroIndex;
+          dot.setAttribute('aria-selected', String(active));
+          dot.classList.toggle('w-8', active);
+          dot.classList.toggle('bg-brand-orange', active);
+          dot.classList.toggle('w-4', !active);
+          dot.classList.toggle('bg-on-charcoal/50', !active);
+        });
+      }
+
+      function startHeroTimer() {
+        if (heroTimer) clearInterval(heroTimer);
+        if (!heroPaused) {
+          heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 7000);
+        }
+      }
+
+      heroDots.forEach((dot, i) => dot.addEventListener('click', () => { setHeroSlide(i); startHeroTimer(); }));
+      if (prevBtn) prevBtn.addEventListener('click', () => { setHeroSlide(heroIndex - 1); startHeroTimer(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { setHeroSlide(heroIndex + 1); startHeroTimer(); });
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          heroPaused = !heroPaused;
+          pauseBtn.setAttribute('aria-pressed', String(heroPaused));
+          pauseBtn.setAttribute('aria-label', heroPaused ? 'Reanudar rotación automática' : 'Pausar rotación automática');
+          pauseBtn.innerHTML = heroPaused
+            ? '<i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>'
+            : '<i data-lucide="pause" class="w-4 h-4" aria-hidden="true"></i>';
+          if (window.lucide) window.lucide.createIcons();
+          startHeroTimer();
+        });
+      }
+      startHeroTimer();
+
+      // 3. Equipo veterinario — Scroll-driven scrollytelling + selector manual
+      const vetTrack = document.getElementById('vet-scroll-track');
+      const vetImgs = document.querySelectorAll('[data-vet-img]');
+      const vetPanels = document.querySelectorAll('[data-vet-panel]');
+      const vetTabs = document.querySelectorAll('[data-vet-tab]');
+      const vetCounter = document.getElementById('vet-counter');
+      const vetProgressBar = document.getElementById('vet-progress-bar');
+      let activeVet = 0;
+
+      function setActiveVet(index) {
+        const clamped = Math.max(0, Math.min(3, index));
+        if (clamped === activeVet && !vetPanels[clamped].hidden) return;
+        activeVet = clamped;
+
+        vetImgs.forEach((img, i) => {
+          img.classList.toggle('opacity-100', i === activeVet);
+          img.classList.toggle('opacity-0', i !== activeVet);
+        });
+        vetPanels.forEach((panel, i) => {
+          panel.hidden = i !== activeVet;
+        });
+        vetTabs.forEach((tab, i) => {
+          const isSelected = i === activeVet;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.classList.toggle('bg-primary', isSelected);
+          tab.classList.toggle('text-on-primary', isSelected);
+          tab.classList.toggle('bg-surface-secondary', !isSelected);
+          tab.classList.toggle('text-on-surface', !isSelected);
+        });
+        if (vetCounter) vetCounter.textContent = `0${activeVet + 1} / 04`;
+        if (vetProgressBar) vetProgressBar.style.width = `${(activeVet + 1) * 25}%`;
+      }
+
+      vetTabs.forEach((tab, i) => tab.addEventListener('click', () => setActiveVet(i)));
+
+      window.addEventListener('scroll', () => {
+        if (!vetTrack || window.innerWidth < 1024) return;
+        const rect = vetTrack.getBoundingClientRect();
+        const scrollable = vetTrack.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+        const idx = Math.min(3, Math.floor(progress * 4));
+        setActiveVet(idx);
+      }, { passive: true });
+    });
+  </script>
+
+
+</body></html>

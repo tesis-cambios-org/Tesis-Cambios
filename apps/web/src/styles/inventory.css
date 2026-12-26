@@ -1,0 +1,109 @@
+.inventory-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 24px 0;
+}
+.inventory-nav a {
+  text-underline-offset: 5px;
+}
+.inventory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin: 24px 0;
+}
+.inventory-filters .form-field {
+  flex: 1 1 180px;
+}
+.inventory-product-reference {
+  min-width: 0;
+  border: 1px solid var(--color-outline, #e1ded8);
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.inventory-product-reference legend {
+  font-weight: 700;
+  padding: 0 8px;
+}
+.inventory-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.inventory-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fff3d6;
+  color: #946200;
+  font-size: 0.875rem;
+}
+.inventory-records {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.inventory-records > li {
+  background: #fff;
+  border: 1px solid #e1ded8;
+  border-radius: 12px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.inventory-records h2 {
+  font-size: 1.375rem;
+}
+.inventory-record-meta {
+  color: var(--color-muted, #626b70);
+  font-size: 0.875rem;
+}
+.inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.inventory-consumption-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin: 20px 0;
+  border-bottom: 1px solid #e1ded8;
+  padding-bottom: 16px;
+}
+.inventory-consumption-line > fieldset,
+.inventory-consumption-line > .form-field {
+  grid-column: 1/-1;
+}
+.inventory-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.inventory-totals dt {
+  color: #626b70;
+  font-size: 0.875rem;
+}
+.inventory-totals dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .inventory-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inventory-filters > .button {
+    width: 100%;
+  }
+  .inventory-records > li {
+    padding: 16px;
+  }
+}

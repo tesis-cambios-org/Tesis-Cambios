@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COLUMNA DE FORMULARIO (Priorizada en móvil) -->
+    <div class="lg:col-span-6 flex flex-col justify-between bg-surface px-lg sm:px-2xl lg:px-4xl py-2xl">
+      <!-- Encabezado de marca + retorno al portal -->
+      <header class="flex items-center justify-between gap-lg">
+        <a href="#inicio" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <a href="#inicio" class="inline-flex items-center gap-xs font-label text-button-label text-on-surface-secondary hover:text-primary transition-colors duration-state-change">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="button-label">Volver al portal</span>
+        </a>
+      </header>
+
+      <!-- Formulario principal centrado -->
+      <main class="w-full max-w-md mx-auto py-3xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-surface">
+            Iniciar sesión
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+            Ingresa con tu correo electrónico y contraseña para consultar el estado de tus mascotas, citas y documentos.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-xl" novalidate>
+          <!-- Correo electrónico -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Correo electrónico *</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-md text-on-surface-secondary pointer-events-none">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <input type="email" required autocomplete="email" inputmode="email" placeholder="correo@ejemplo.com" class="w-full bg-surface border border-outline rounded-sm pl-3xl pr-md py-md font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <!-- Contraseña con mostrar/ocultar -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="login-password" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Contraseña *</label>
+              <a href="#recuperar-contrasena" data-design-text-token="caption" class="font-caption text-caption text-primary hover:text-charcoal transition-colors duration-state-change">
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-md text-on-surface-secondary pointer-events-none">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full bg-surface border border-outline rounded-sm pl-3xl pr-3xl py-md font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              <button id="toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false" class="absolute right-sm p-xs text-on-surface-secondary hover:text-on-surface rounded-sm">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Acción principal -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span data-design-text-token="button-label">Iniciar sesión</span>
+          </button>
+        </form>
+
+        <div class="border-t border-outline pt-xl flex flex-wrap items-center justify-between gap-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">¿Aún no tienes cuenta de propietario?</span>
+          <a href="#registro" data-design-text-token="button-label" class="font-label text-button-label text-primary hover:text-charcoal transition-colors duration-state-change">
+            Crear cuenta
+          </a>
+        </div>
+      </main>
+
+      <!-- Pie discreto -->
+      <footer class="flex flex-wrap items-center justify-between gap-sm pt-lg border-t border-outline">
+        <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Chinandega, Nicaragua</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">© 2026 El Flaco</span>
+      </footer>
+    </div>
+
+    <!-- COLUMNA FOTOGRÁFICA (Oculta en móvil, llena 100% del contenedor en escritorio) -->
+    <div class="hidden lg:block lg:col-span-6 relative bg-charcoal overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXcfbwNYqHkfMafxFXjZopVYYWHFz75vXHRaweftrV4AJHOOGPBduxrHHCQFC9MksGydUSM2nneIjtP6sGqtj8neyHZIzXSbom4OMpLCed1OG6xri3n-rsq_YfS7Ij2-23QNMfblO6d-PszLJbPonPgWpz6WZYLPjm6lx9rUZdvTxQHRjGRSlAmoP4JCmhS3UmOXUllda7YQFxmfbU4rt1LyYN-rf4vCWsidmzKShlqKEytks" alt="Propietaria sosteniendo a su gato en Clínica y Farmacia Veterinaria El Flaco" class="w-full h-full object-cover object-center">
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwdInput = document.getElementById('login-password');
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = pwdInput.type === 'password';
+          pwdInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', String(isHidden));
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Ocultar contraseña' : 'Mostrar contraseña');
+          toggleBtn.innerHTML = isHidden
+            ? '<i data-lucide="eye-off" class="w-4 h-4" aria-hidden="true"></i>'
+            : '<i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>';
+          if (window.lucide) window.lucide.createIcons();
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

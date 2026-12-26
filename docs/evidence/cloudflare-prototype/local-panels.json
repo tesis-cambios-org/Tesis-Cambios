@@ -1,0 +1,34 @@
+[
+  {
+    "email": "carlos@elflaco.ni",
+    "route": "/propietario",
+    "role": "owner",
+    "title": "Mi espacio · El Flaco",
+    "visibleHeading": "Tu espacio en El Flaco",
+    "runtimeErrors": []
+  },
+  {
+    "email": "elena@elflaco.ni",
+    "route": "/veterinario",
+    "role": "veterinarian",
+    "title": "Mi espacio · El Flaco",
+    "visibleHeading": "Panel veterinario",
+    "runtimeErrors": []
+  },
+  {
+    "email": "maria@elflaco.ni",
+    "route": "/administracion",
+    "role": "administrator",
+    "title": "Mi espacio · El Flaco",
+    "visibleHeading": "Administración operativa",
+    "runtimeErrors": []
+  },
+  {
+    "email": "caja@elflaco.ni",
+    "route": "/caja",
+    "role": "cashier",
+    "title": "Mi espacio · El Flaco",
+    "visibleHeading": "Apertura y cierre de caja",
+    "runtimeErrors": []
+  }
+]

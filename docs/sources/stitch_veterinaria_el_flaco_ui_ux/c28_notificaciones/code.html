@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificaciones — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .banner-scrim {
+      background: linear-gradient(90deg, rgba(37, 47, 54, 0.92) 0%, rgba(37, 47, 54, 0.74) 58%, rgba(37, 47, 54, 0.28) 100%);
+    }
+    @media (max-width: 767px) {
+      .banner-scrim {
+        background: linear-gradient(180deg, rgba(37, 47, 54, 0.80) 0%, rgba(37, 47, 54, 0.90) 65%, rgba(37, 47, 54, 0.95) 100%);
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ENCABEZADO DEL PORTAL DEL PROPIETARIO -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="#portal-publico" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <nav aria-label="Navegación del propietario" class="hidden xl:flex items-center gap-xl">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-primary border-b-2 border-brand-orange py-xs inline-flex items-center gap-xs">
+            Notificaciones
+            <span id="nav-unread-badge" class="inline-flex items-center justify-center px-xs py-0.5 text-micro font-micro bg-primary-soft text-on-primary-soft rounded-full tabular-nums">2</span>
+          </a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Perfil</a>
+        </nav>
+
+        <div class="hidden xl:flex items-center gap-md">
+          <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="button-label">Agendar cita</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú del propietario" class="xl:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="xl:hidden bg-surface border-t border-outline px-lg py-xl">
+        <nav aria-label="Navegación móvil del propietario" class="flex flex-col gap-md">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-primary py-sm border-b border-outline">Notificaciones (2)</a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Perfil</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BANNER COMPACTO -->
+      <section aria-label="Encabezado de notificaciones" class="relative w-full min-h-[180px] md:h-[190px] bg-charcoal overflow-hidden rounded-none">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0OARRZonxsSCtHmBj56pGfLsnf7TIRlYuaMp_UNlP6u1_zyimlhx0SSYpZLRGu6iLrxArsAtCiGVe75E07daTDmqSCKS9kURjzg4pcAglA0RY2vWSvwrLybSdpVwjFcGoWTdOJThnowho4cW8LpYQ_PxMHXPIAAx-TUhfOEefRF81SwqAHUb4Gv7K2w9wGe9Xn75na_9iLKL7FsGPc-uD8NGHlaNpR3LOO7gKC5SJgPdDsRmX" alt="Avisos y recordatorios de El Flaco" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="banner-scrim absolute inset-0" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-lg md:px-2xl h-full min-h-[180px] py-xl flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs max-w-2xl">
+            <h1 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-charcoal">
+              Notificaciones
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal">
+              Avisos sobre confirmaciones, reprogramaciones de citas, recordatorios de vacunación y actualizaciones clínicas.
+            </p>
+          </div>
+          <button id="mark-all-read" type="button" class="inline-flex items-center justify-center gap-sm bg-surface text-on-surface font-label text-button-label px-xl py-md rounded-sm hover:bg-primary-soft">
+            <i data-lucide="check-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="button-label">Marcar todas como leídas</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CENTRO DE NOTIFICACIONES (C28) -->
+      <section class="py-2xl md:py-3xl">
+        <div class="max-w-[1320px] mx-auto px-lg md:px-2xl flex flex-col gap-2xl">
+
+          <div class="flex flex-wrap items-center justify-between gap-md border-b border-outline pb-lg">
+            <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Filtrar notificaciones">
+              <button type="button" role="tab" aria-selected="true" data-notif-filter="todas" class="px-lg py-sm rounded-sm font-label text-button-label bg-primary text-on-primary">Todas (4)</button>
+              <button type="button" role="tab" aria-selected="false" data-notif-filter="no-leida" class="px-lg py-sm rounded-sm font-label text-button-label bg-surface border border-outline text-on-surface hover:bg-primary-soft">Sin leer (2)</button>
+              <button type="button" role="tab" aria-selected="false" data-notif-filter="citas" class="px-lg py-sm rounded-sm font-label text-button-label bg-surface border border-outline text-on-surface hover:bg-primary-soft">Citas</button>
+              <button type="button" role="tab" aria-selected="false" data-notif-filter="salud" class="px-lg py-sm rounded-sm font-label text-button-label bg-surface border border-outline text-on-surface hover:bg-primary-soft">Salud preventiva</button>
+            </div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary">Última actualización: 11/12/2026</span>
+          </div>
+
+          <div id="notif-list" class="flex flex-col gap-lg">
+
+            <!-- Notificación 1: Sin leer / Citas -->
+            <article data-category="citas" data-unread="true" class="bg-surface border border-outline rounded-md p-xl flex flex-wrap items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg max-w-3xl">
+                <div class="w-10 h-10 rounded-sm bg-warning-bg text-warning flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar-clock" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span class="unread-pill font-micro text-micro bg-primary-soft text-on-primary-soft px-sm py-0.5 rounded-sm">Nueva</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">11/12/2026 · 8:45 a. m.</span>
+                  </div>
+                  <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">
+                    Reprogramación propuesta para Michi (ID EF-2026-016)
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                    La Dra. Sofía Morales propuso mover la cita de vacunación al 16/12/2026 a las 2:00 p. m. Confirma si este horario te funciona.
+                  </p>
+                </div>
+              </div>
+              <a href="#mis-citas" class="bg-primary text-on-primary font-label text-button-label px-lg py-sm rounded-sm hover:bg-charcoal shrink-0">
+                Revisar cita
+              </a>
+            </article>
+
+            <!-- Notificación 2: Sin leer / Salud preventiva -->
+            <article data-category="salud" data-unread="true" class="bg-surface border border-outline rounded-md p-xl flex flex-wrap items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg max-w-3xl">
+                <div class="w-10 h-10 rounded-sm bg-info-bg text-info flex items-center justify-center shrink-0">
+                  <i data-lucide="syringe" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span class="unread-pill font-micro text-micro bg-primary-soft text-on-primary-soft px-sm py-0.5 rounded-sm">Nueva</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">10/12/2026 · 4:15 p. m.</span>
+                  </div>
+                  <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">
+                    Próximo refuerzo de vacuna antirrábica para Canela
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                    El refuerzo anual de Canela vence el 22/12/2026. Puedes aprovechar tu visita del 15/12/2026 o agendar un espacio de vacunación.
+                  </p>
+                </div>
+              </div>
+              <a href="#perfil-canela" class="bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-surface-secondary shrink-0">
+                Ver carnet
+              </a>
+            </article>
+
+            <!-- Notificación 3: Leída / Citas -->
+            <article data-category="citas" data-unread="false" class="bg-surface border border-outline rounded-md p-xl flex flex-wrap items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg max-w-3xl">
+                <div class="w-10 h-10 rounded-sm bg-success-bg text-success flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar-check-2" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="micro" class="font-micro text-micro bg-surface-secondary text-on-surface-secondary px-sm py-0.5 rounded-sm">Leída</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">08/12/2026 · 11:20 a. m.</span>
+                  </div>
+                  <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">
+                    Cita confirmada para Canela (ID EF-2026-014)
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                    Tu consulta general con el Dr. Javier Estrada quedó confirmada para el 15/12/2026 a las 10:00 a. m.
+                  </p>
+                </div>
+              </div>
+              <a href="#mis-citas" class="bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-surface-secondary shrink-0">
+                Ver detalle
+              </a>
+            </article>
+
+            <!-- Notificación 4: Leída / Salud -->
+            <article data-category="salud" data-unread="false" class="bg-surface border border-outline rounded-md p-xl flex flex-wrap items-start justify-between gap-lg">
+              <div class="flex items-start gap-lg max-w-3xl">
+                <div class="w-10 h-10 rounded-sm bg-surface-secondary text-on-surface flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <span data-design-text-token="micro" class="font-micro text-micro bg-surface-secondary text-on-surface-secondary px-sm py-0.5 rounded-sm">Leída</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-secondary tabular-nums">04/11/2026 · 3:05 p. m.</span>
+                  </div>
+                  <h2 data-design-text-token="content-heading" class="font-content text-content-heading text-on-surface">
+                    Resumen clínico y receta disponibles para Canela
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                    Ya puedes consultar las indicaciones de tu última consulta y descargar el comprobante de receta en el perfil de Canela.
+                  </p>
+                </div>
+              </div>
+              <a href="#perfil-canela" class="bg-surface text-on-surface border border-outline font-label text-button-label px-lg py-sm rounded-sm hover:bg-surface-secondary shrink-0">
+                Ir al expediente
+              </a>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER COMPARTIDO -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-3xl grid grid-cols-1 md:grid-cols-12 gap-2xl border-b border-on-charcoal/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Clínica y Farmacia Veterinaria
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal/80 max-w-sm">
+            Atención veterinaria y farmacia clínica en Chinandega, Nicaragua.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Portal y clínica</h3>
+          <div class="grid grid-cols-2 gap-sm">
+            <a href="#mis-mascotas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis mascotas</a>
+            <a href="#mis-citas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis citas</a>
+            <a href="#servicios" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Servicios</a>
+            <a href="#equipo" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nuestro equipo</a>
+            <a href="#nosotros" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nosotros</a>
+            <a href="#contacto" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Contacto</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Contacto</h3>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">Chinandega, Nicaragua</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 tabular-nums">+505 2341-0000</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">info@elflaco.demo.ni</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75">
+          © 2026 Clínica y Farmacia Veterinaria El Flaco. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-xl">
+          <a href="#privacidad" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Política de privacidad</a>
+          <a href="#terminos" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const filterBtns = document.querySelectorAll('[data-notif-filter]');
+      const cards = document.querySelectorAll('#notif-list article');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.notifFilter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline', !active);
+            b.classList.toggle('text-on-surface', !active);
+          });
+          cards.forEach((card) => {
+            if (filter === 'todas') card.hidden = false;
+            else if (filter === 'no-leida') card.hidden = card.dataset.unread !== 'true';
+            else card.hidden = card.dataset.category !== filter;
+          });
+        });
+      });
+
+      const markAllBtn = document.getElementById('mark-all-read');
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', () => {
+          cards.forEach((card) => {
+            card.dataset.unread = 'false';
+            const pill = card.querySelector('.unread-pill');
+            if (pill) {
+              pill.textContent = 'Leída';
+              pill.classList.remove('bg-primary-soft', 'text-on-primary-soft');
+              pill.classList.add('bg-surface-secondary', 'text-on-surface-secondary');
+            }
+          });
+          const badge = document.getElementById('nav-unread-badge');
+          if (badge) badge.textContent = '0';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

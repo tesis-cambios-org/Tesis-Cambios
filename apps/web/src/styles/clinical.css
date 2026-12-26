@@ -1,0 +1,258 @@
+.clinical-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.clinical-metrics article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.clinical-metrics strong {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--charcoal, #252f36);
+}
+.clinical-metrics svg {
+  color: var(--link, #a64110);
+}
+.clinical-actions,
+.clinical-shortcuts,
+.clinical-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+.clinical-filters .form-field {
+  flex: 1 1 200px;
+}
+.clinical-note {
+  padding: 24px 0;
+  border-top: 1px solid var(--outline);
+  margin: 24px 0;
+}
+.clinical-note h2,
+.clinical-note h3 {
+  margin-top: 0;
+}
+.clinical-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.clinical-list > li,
+.clinical-list > article {
+  padding: 24px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.clinical-list h2 {
+  margin-top: 8px;
+  font-size: 1.3rem;
+}
+.clinical-list h3 {
+  font-size: 1.12rem;
+}
+.clinical-content p,
+.clinical-note p,
+.clinical-form p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.clinical-content {
+  margin: 24px 0;
+}
+.clinical-definition {
+  display: grid;
+  gap: 8px;
+}
+.clinical-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 24px 0;
+}
+.clinical-calendar--day {
+  grid-template-columns: minmax(0, 1fr);
+}
+.clinical-calendar-day {
+  min-width: 0;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.clinical-calendar-day h2 {
+  font-size: 1rem;
+  margin: 0 0 16px;
+}
+.clinical-calendar-day h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+.clinical-calendar-day p,
+.clinical-calendar-day a,
+.clinical-calendar-day time {
+  font-size: 0.875rem;
+}
+.clinical-calendar-day ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+.clinical-calendar-day li {
+  border-top: 2px solid var(--brand);
+  padding-top: 12px;
+}
+@media (max-width: 1279px) {
+  .clinical-calendar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clinical-calendar-spacer {
+    display: none;
+  }
+}
+.clinical-definition dt {
+  font-weight: 700;
+}
+.clinical-definition dd {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.clinical-form {
+  display: grid;
+  gap: 24px;
+  max-width: 100%;
+}
+.clinical-form fieldset {
+  display: grid;
+  gap: 20px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 0;
+  min-width: 0;
+}
+.clinical-form legend {
+  font-weight: 700;
+  padding: 0 8px;
+}
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.clinical-item {
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--outline);
+  padding-top: 20px;
+  min-width: 0;
+}
+.clinical-item .button {
+  justify-self: start;
+}
+.clinical-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid var(--control-outline);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--charcoal, #252f36);
+  font: inherit;
+}
+.clinical-form textarea:focus-visible {
+  outline: 3px solid var(--action, #c45118);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .clinical-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .clinical-grid,
+  .clinical-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clinical-form fieldset,
+  .clinical-list > li,
+  .clinical-list > article {
+    padding: 16px;
+  }
+  .clinical-metrics {
+    gap: 8px;
+  }
+  .clinical-metrics article {
+    padding: 16px;
+  }
+  .clinical-actions .button,
+  .clinical-shortcuts .button {
+    width: 100%;
+  }
+}
+.clinical-print-disclaimer {
+  display: none;
+}
+@media print {
+  .clinical-actions {
+    display: none !important;
+  }
+  .page-banner {
+    background: transparent;
+    color: #252f36;
+  }
+  .page-banner h1,
+  .page-banner p {
+    color: #252f36;
+  }
+  .clinical-print-disclaimer {
+    display: block;
+    font-size: 0.875rem;
+    color: #252f36;
+  }
+  .site-header,
+  .site-footer,
+  .desktop-nav,
+  .mobile-nav {
+    display: none !important;
+  }
+  .portal-header,
+  .portal-footer,
+  .public-header,
+  .public-footer,
+  .prototype-strip,
+  .owner-navigation,
+  .skip-link,
+  .button {
+    display: none !important;
+  }
+  .clinical-list {
+    display: block;
+  }
+  .clinical-list > article {
+    break-inside: avoid;
+    border: 0;
+    padding: 16px 0;
+  }
+}

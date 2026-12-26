@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar mascota — El Flaco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#E86F25',
+        'brand-orange-soft': '#F49B59',
+        'primary': '#C45118',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FCE8D9',
+        'on-primary-soft': '#252F36',
+        'charcoal': '#252F36',
+        'on-charcoal': '#FFFFFF',
+        'surface-base': '#F8F7F4',
+        'surface': '#FFFFFF',
+        'surface-secondary': '#F0EEEA',
+        'outline': '#E1DED8',
+        'on-surface': '#252F36',
+        'on-surface-secondary': '#626B70',
+        'on-surface-muted': '#6F777B',
+        'success': '#237A50',
+        'success-bg': '#E7F4EC',
+        'warning': '#946200',
+        'warning-bg': '#FFF3D6',
+        'error': '#B93640',
+        'error-bg': '#FCE9EB',
+        'info': '#28669C',
+        'info-bg': '#E8F1F8',
+        'inactive': '#687178',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'subtitle': ['"DM Sans"', 'sans-serif'],
+        'content': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'caption': ['"DM Sans"', 'sans-serif'],
+        'micro': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'hero-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'page-title': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'page-title-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'section-title': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'section-title-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'subtitle': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'content-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'button-label': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'micro': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'banner-fade': '600ms',
+        'scroll-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'banner-fade': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'banner-fade': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'scroll-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .banner-scrim {
+      background: linear-gradient(90deg, rgba(37, 47, 54, 0.92) 0%, rgba(37, 47, 54, 0.74) 58%, rgba(37, 47, 54, 0.28) 100%);
+    }
+    @media (max-width: 767px) {
+      .banner-scrim {
+        background: linear-gradient(180deg, rgba(37, 47, 54, 0.80) 0%, rgba(37, 47, 54, 0.90) 65%, rgba(37, 47, 54, 0.95) 100%);
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ENCABEZADO DEL PORTAL DEL PROPIETARIO (Sin historial de pagos) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="#portal-publico" class="flex flex-col leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+          <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface tracking-tight flex items-center gap-sm">
+            <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+            El Flaco
+          </span>
+          <span data-design-text-token="micro" class="font-micro text-micro text-on-surface-secondary mt-xs">
+            Clínica y Farmacia Veterinaria
+          </span>
+        </a>
+
+        <nav aria-label="Navegación del propietario" class="hidden xl:flex items-center gap-xl">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-primary border-b-2 border-brand-orange py-xs">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change inline-flex items-center gap-xs">
+            Notificaciones
+            <span class="inline-flex items-center justify-center px-xs py-0.5 text-micro font-micro bg-primary-soft text-on-primary-soft rounded-full tabular-nums">2</span>
+          </a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface hover:text-primary py-xs transition-colors duration-state-change">Perfil</a>
+        </nav>
+
+        <div class="hidden xl:flex items-center gap-md">
+          <a href="#agendar-cita" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="button-label">Agendar cita</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú del propietario" class="xl:hidden inline-flex items-center justify-center w-3xl h-3xl bg-surface text-on-surface border border-outline rounded-sm hover:bg-surface-secondary">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="xl:hidden bg-surface border-t border-outline px-lg py-xl">
+        <nav aria-label="Navegación móvil del propietario" class="flex flex-col gap-md">
+          <a href="#inicio-propietario" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Inicio</a>
+          <a href="#mis-mascotas" data-design-text-token="nav-label" class="font-label text-nav-label text-primary py-sm border-b border-outline">Mis mascotas</a>
+          <a href="#mis-citas" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Mis citas</a>
+          <a href="#notificaciones" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Notificaciones (2)</a>
+          <a href="#perfil" data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface py-sm border-b border-outline">Perfil</a>
+          <div class="pt-md">
+            <a href="#agendar-cita" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm">
+              <span data-design-text-token="button-label">Agendar cita</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BANNER COMPACTO ESTABLE PARA FORMULARIO (160 px) -->
+      <section aria-label="Encabezado de registro de mascota" class="relative w-full h-[160px] bg-charcoal overflow-hidden rounded-none">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYYwczs9HQnSw6g-AxqB5S1y7HtQveG06TNUcZl2hPg8WvGhESH9r2BiLGypeLaXu7_5eopDhfZ67ZVgFh5Ni5PISF_jI3i1G7TddMm9d6VqyUaO781kRUQ5uDzcXTSavWpwcwAVgJPoBHYAKvkJCe72TXqychAVYcYYAXgBqUsnobH1689lBN0b5faK0p7dERQZblyvo2044dLcapve4ngOGURB7cIJD5R3QtroI7Xi96Ufiq3KYX0w" alt="Registro de mascota en El Flaco" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="banner-scrim absolute inset-0" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-lg md:px-2xl h-full flex flex-col justify-center gap-xs">
+          <nav aria-label="Ruta de navegación" class="inline-flex w-fit items-center gap-sm text-on-charcoal bg-charcoal/85 px-sm py-xs rounded-sm">
+            <a href="#mis-mascotas" data-design-text-token="caption" class="font-caption text-caption hover:text-on-charcoal inline-flex items-center gap-xs">
+              <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+              Mis mascotas
+            </a>
+            <span aria-hidden="true">/</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-charcoal">Registrar mascota</span>
+          </nav>
+          <h1 data-design-text-token="section-title" class="font-title text-section-title-mobile md:text-section-title text-on-charcoal">
+            Registrar nueva mascota
+          </h1>
+        </div>
+      </section>
+
+      <!-- FORMULARIO AGRUPADO DE REGISTRO / EDICIÓN (Nivel 2) -->
+      <section class="py-2xl md:py-3xl">
+        <div class="max-w-4xl mx-auto px-lg md:px-2xl">
+          <form class="bg-surface border border-outline rounded-md p-xl md:p-2xl flex flex-col gap-2xl" novalidate>
+
+            <!-- Grupo 1: Identificación y especie -->
+            <fieldset class="flex flex-col gap-lg">
+              <legend data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface border-b border-outline pb-sm w-full">
+                1. Identificación y especie
+              </legend>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Nombre de la mascota *</span>
+                  <input type="text" required placeholder="Ej. Canela" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Especie *</span>
+                  <select id="pet-species" required class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="conejo">Conejo</option>
+                    <option value="ave">Ave</option>
+                    <option value="hamster">Hámster</option>
+                    <option value="cobaya">Cobaya</option>
+                    <option value="tortuga">Tortuga</option>
+                    <option value="otra">Otra especie</option>
+                  </select>
+                </label>
+
+                <label id="breed-field" class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Raza</span>
+                  <input type="text" placeholder="Ej. Mestiza, Labrador, Siamés" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Sexo *</span>
+                  <select required class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value>Seleccionar</option>
+                    <option value="hembra">Hembra</option>
+                    <option value="macho">Macho</option>
+                    <option value="no-determinado">No determinado</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Fecha de nacimiento o edad aproximada *</span>
+                  <input type="text" required placeholder="Ej. 15/05/2023 o 3 años" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Fotografía</span>
+                  <input type="file" accept="image/*" class="w-full bg-surface border border-outline rounded-sm px-md py-xs font-caption text-caption text-on-surface-secondary file:mr-md file:py-xs file:px-md file:rounded-sm file:border-0 file:bg-surface-secondary file:text-on-surface file:font-label">
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Grupo 2: Características físicas -->
+            <fieldset class="flex flex-col gap-lg">
+              <legend data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface border-b border-outline pb-sm w-full">
+                2. Características físicas
+              </legend>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Color principal</span>
+                  <input type="text" placeholder="Ej. Dorado claro" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Manchas</span>
+                  <input type="text" placeholder="Ej. Blanca en el pecho" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Peso conocido (kg)</span>
+                  <input type="number" step="0.1" min="0" placeholder="Ej. 14.5" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Rasgos particulares</span>
+                <input type="text" placeholder="Ej. Oreja izquierda ligeramente doblada" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </fieldset>
+
+            <!-- Grupo 3: Información clínica relevante -->
+            <fieldset class="flex flex-col gap-lg">
+              <legend data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-surface border-b border-outline pb-sm w-full">
+                3. Información clínica relevante
+              </legend>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Alergias conocidas</span>
+                  <input type="text" placeholder="Ej. Ninguna conocida" class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label id="sterilization-field" class="flex flex-col gap-xs">
+                  <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Estado de esterilización</span>
+                  <select class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="no-especificado">No especificado</option>
+                    <option value="esterilizado">Esterilizado / Castrado</option>
+                    <option value="no-esterilizado">No esterilizado</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="nav-label" class="font-label text-nav-label text-on-surface">Observaciones generales</span>
+                <textarea rows="3" placeholder="Información útil para la primera consulta (alimentación, temperamento o cuidados especiales)." class="w-full bg-surface border border-outline rounded-sm px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+            </fieldset>
+
+            <!-- Acciones del formulario -->
+            <div class="border-t border-outline pt-xl flex flex-wrap items-center justify-end gap-md">
+              <a href="#mis-mascotas" class="inline-flex items-center justify-center bg-surface text-on-surface border border-outline font-label text-button-label px-xl py-md rounded-sm hover:bg-surface-secondary transition-colors duration-state-change">
+                <span data-design-text-token="button-label">Cancelar</span>
+              </a>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary font-label text-button-label px-xl py-md rounded-sm hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="button-label">Guardar mascota</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER COMPARTIDO -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-3xl grid grid-cols-1 md:grid-cols-12 gap-2xl border-b border-on-charcoal/15">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="subtitle" class="font-subtitle text-subtitle text-on-charcoal flex items-center gap-sm">
+              <span class="inline-block w-2 h-5 bg-brand-orange rounded-none" aria-hidden="true"></span>
+              El Flaco
+            </span>
+            <span data-design-text-token="micro" class="font-micro text-micro text-on-charcoal/80 mt-xs">
+              Clínica y Farmacia Veterinaria
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-charcoal/80 max-w-sm">
+            Atención veterinaria y farmacia clínica en Chinandega, Nicaragua.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Portal y clínica</h3>
+          <div class="grid grid-cols-2 gap-sm">
+            <a href="#mis-mascotas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis mascotas</a>
+            <a href="#mis-citas" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Mis citas</a>
+            <a href="#servicios" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Servicios</a>
+            <a href="#equipo" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nuestro equipo</a>
+            <a href="#nosotros" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Nosotros</a>
+            <a href="#contacto" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 hover:text-on-charcoal">Contacto</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="nav-label" class="font-label text-nav-label text-on-charcoal mb-xs">Contacto</h3>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">Chinandega, Nicaragua</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80 tabular-nums">+505 2341-0000</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/80">info@elflaco.demo.ni</p>
+        </div>
+      </div>
+
+      <div class="max-w-[1320px] mx-auto px-lg md:px-2xl py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75">
+          © 2026 Clínica y Farmacia Veterinaria El Flaco. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-xl">
+          <a href="#privacidad" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Política de privacidad</a>
+          <a href="#terminos" data-design-text-token="caption" class="font-caption text-caption text-on-charcoal/75 hover:text-on-charcoal">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const speciesSelect = document.getElementById('pet-species');
+      const breedField = document.getElementById('breed-field');
+      const sterilizationField = document.getElementById('sterilization-field');
+      if (speciesSelect) {
+        speciesSelect.addEventListener('change', () => {
+          const sp = speciesSelect.value;
+          const noSterilizationSpecies = ['ave', 'hamster', 'tortuga'];
+          if (sterilizationField) sterilizationField.hidden = noSterilizationSpecies.includes(sp);
+          if (breedField) {
+            const labelSpan = breedField.querySelector('span');
+            if (labelSpan) labelSpan.textContent = ['perro', 'gato', 'conejo'].includes(sp) ? 'Raza' : 'Variedad o subespecie (opcional)';
+          }
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
